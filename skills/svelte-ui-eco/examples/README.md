@@ -11,7 +11,7 @@ These are mountable Svelte components, not full apps or server integrations. Dem
 
 ## Install and mount
 
-Use an existing Svelte 5 app. The examples target Svelte **5.59.1**; see [setup](../references/setup.md) for the app and dependency baseline. Skip all extra packages for the responsive shell and native form.
+Use an existing Svelte 5 app. The examples target Svelte **5.60.1**; see [setup](../references/setup.md) for the app and dependency baseline. Skip all extra packages for the responsive shell and native form.
 
 - For the Bits examples, including `ThemedCalendar.svelte`, install with `bun add --exact bits-ui@2.22.0` on the Bun **1.4.5** baseline. For `Dates.svelte`, `DateRanges.svelte`, `Times.svelte`, and `ThemedCalendar.svelte`, install their direct import as well: `bun add --exact @internationalized/date@3.12.4`.
 - For the themed calendar, follow [Tailwind and Skeleton core setup](../references/setup.md#global-css-and-dependency-scanning), load the global stylesheet, and activate `data-theme="cerberus"` on `<html>`. The day grid uses the current light or dark color scheme. Do not add the Skeleton Svelte package or its CSS for this example.

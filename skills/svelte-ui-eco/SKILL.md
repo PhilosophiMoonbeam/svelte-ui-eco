@@ -7,21 +7,21 @@ description: >-
   dialogs, menus, comboboxes, and date/time controls. Covers keyboard and focus
   behavior, selection, SSR, hydration, and Kit server forms.
 compatibility: >-
-  Supports standalone modern Svelte 5. The reference baseline is Svelte 5.59.1,
+  Supports standalone modern Svelte 5. The reference baseline is Svelte 5.60.1,
   Bits UI 2.22.0, and Bun 1.4.5; date/time examples use @internationalized/date
-  3.12.4. Kit-specific guidance starts at SvelteKit 3.1 (reference: 3.4.0).
+  3.12.4. Kit-specific guidance starts at SvelteKit 3.1 (reference: 3.4.1).
 metadata:
-  version: "4.2"
+  version: "4.3"
   bun: "1.4.5"
-  svelte: "5.59.1"
+  svelte: "5.60.1"
   bits-ui: "2.22.0"
   internationalized-date: "3.12.4"
-  sveltekit: "3.4.0"
+  sveltekit: "3.4.1"
   sveltekit-minimum: "3.1.0"
-  skeleton-core: "5.0.6"
-  skeleton-svelte: "5.0.6"
+  skeleton-core: "5.0.7"
+  skeleton-svelte: "5.0.7"
   tailwindcss: "4.3.5"
-  lucide: "1.77.0"
+  lucide: "1.87.0"
 ---
 
 # svelte-ui-eco

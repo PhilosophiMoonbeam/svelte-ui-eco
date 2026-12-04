@@ -53,7 +53,7 @@ For a custom theme:
 
 1. Open the [Theme Generator](https://themes.skeleton.dev/), linked from [Themes](https://www.skeleton.dev/docs/svelte/design/themes).
 2. Give the theme a unique name; customize palette, independently assigned contrast colors, brand, typography, spacing, and radii. Export its CSS.
-3. Compare output with the [5.0.6 theme shape](https://unpkg.com/@skeletonlabs/skeleton@5.0.6/src/themes/cerberus.css). For an existing custom theme, use the [import workflow](https://themes.skeleton.dev/themes/import) recommended by the [migration guide](https://www.skeleton.dev/docs/svelte/get-started/migrate-from-v4). Import accepts CSS/TS/JS, but strips custom fonts: restore them through Typography controls and load their assets. Do not assume lossless legacy conversion.
+3. Compare output with the [5.0.7 theme shape](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/themes/cerberus.css). For an existing custom theme, use the [import workflow](https://themes.skeleton.dev/themes/import) recommended by the [migration guide](https://www.skeleton.dev/docs/svelte/get-started/migrate-from-v4). Import accepts CSS/TS/JS, but strips custom fonts: restore them through Typography controls and load their assets. Do not assume lossless legacy conversion.
 4. Save the exported stylesheet, for example `src/acme.css`. Add `@import './acme.css';` after Skeleton core (and after the framework CSS if using Skeleton Svelte widgets) but before directives or style rules. Keep Cerberus or any other built-in theme import only if it is also used. Set `data-theme="acme"` on `<html>` to match the exported selector, not necessarily the file name. Inspect current tokens, font loading, and both modes.
 5. If switching at runtime, change `document.documentElement.dataset.theme` in browser-only code to one of your imported theme names. Ensure the initial server theme and any theme-dependent rendered text agree.
 
@@ -86,7 +86,7 @@ Use the smallest override that meets the need. `--radius-base` shapes buttons an
 
 Keep `--spacing` stable for a local density change: adjust card padding, row gaps, and control sizing instead. `--text-scaling` changes the core's Tailwind text sizes **and their line-height values**, not arbitrary `clamp()` sizes or browser zoom. When recoloring a palette, update its full shade ramp and per-shade contrast assignments together; changing only `--color-primary-500` neither rebuilds the ramp nor recomputes foreground contrast. Compare the title, body, metadata, action, form, and card in both modes before propagating the choice.
 
-Sources: [Themes](https://www.skeleton.dev/docs/svelte/design/themes), [installation](https://www.skeleton.dev/docs/svelte/get-started/installation/sveltekit), [pinned core CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.6/src/index.css), [pinned Cerberus theme](https://unpkg.com/@skeletonlabs/skeleton@5.0.6/src/themes/cerberus.css), [Forms prerequisites](https://www.skeleton.dev/docs/svelte/tailwind-components/forms), [CSS import ordering](https://developer.mozilla.org/en-US/docs/Web/CSS/@import).
+Sources: [Themes](https://www.skeleton.dev/docs/svelte/design/themes), [installation](https://www.skeleton.dev/docs/svelte/get-started/installation/sveltekit), [pinned core CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/index.css), [pinned Cerberus theme](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/themes/cerberus.css), [Forms prerequisites](https://www.skeleton.dev/docs/svelte/tailwind-components/forms), [CSS import ordering](https://developer.mozilla.org/en-US/docs/Web/CSS/@import).
 
 ## Colors, pairings, and presets
 
@@ -96,7 +96,7 @@ A single shade does **not** automatically invert in dark mode. Pairings use `{pr
 
 Match a filled background with its contrast token, such as `bg-primary-500 text-primary-contrast-500`, or `bg-secondary-200-800 text-secondary-contrast-200-800`. These are theme-supplied values, not a runtime contrast calculator. Recheck contrast after theme edits, opacity, gradients, or translucent backgrounds.
 
-The preset styles have **different rules** in [5.0.6's actual CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.6/src/utilities/presets.css):
+The preset styles have **different rules** in [5.0.7's actual CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/utilities/presets.css):
 
 | Class example | What it sets |
 | --- | --- |
@@ -118,11 +118,11 @@ Slash opacity modifiers such as `bg-primary-500/20` change the composite color t
 
 Optional strict palette clearing is advanced Tailwind configuration, **not** a Skeleton prerequisite. A wildcard reset such as `--color-*: initial` clears intended semantic colors too if placed after their declarations. Do not append it to the working recipe. In an intentionally rebuilt theme layer, order the reset **before** the complete definitions to retain, then restore all required semantic shades, contrast colors, brand and derived color mappings; retain any other deliberately used colors. Review import/layer order and generated utilities before adoption. It does not prohibit arbitrary CSS colors.
 
-Sources: [Colors](https://www.skeleton.dev/docs/svelte/design/colors), [Presets](https://www.skeleton.dev/docs/svelte/tailwind-utilities/presets), [pinned pairing definitions](https://unpkg.com/@skeletonlabs/skeleton@5.0.6/src/base/theme.css), [pinned preset CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.6/src/utilities/presets.css), [Tailwind custom palette](https://tailwindcss.com/docs/colors#using-a-custom-palette).
+Sources: [Colors](https://www.skeleton.dev/docs/svelte/design/colors), [Presets](https://www.skeleton.dev/docs/svelte/tailwind-utilities/presets), [pinned pairing definitions](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/base/theme.css), [pinned preset CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/utilities/presets.css), [Tailwind custom palette](https://tailwindcss.com/docs/colors#using-a-custom-palette).
 
 ## Lucide icon styling
 
-Use icons where they improve recognition. The optional `@lucide/svelte@1.77.0` package renders inline SVG; it needs no icon stylesheet, Tailwind plugin, dependency scan, or DOM initializer. See [Lucide](lucide.md).
+Use icons where they improve recognition. The optional `@lucide/svelte@1.87.0` package renders inline SVG; it needs no icon stylesheet, Tailwind plugin, dependency scan, or DOM initializer. See [Lucide](lucide.md).
 
 The default stroke is `currentColor`, so icons inherit the surrounding foreground, including Skeleton preset contrast colors and theme changes. Prefer inherited color or a local semantic `text-*` utility to hardcoded icon colors; an explicit `color` prop sets the SVG stroke and replaces that inheritance. Check the actual foreground in both schemes rather than assuming every palette shade adapts.
 
@@ -130,11 +130,11 @@ Keep the rendered SVG a **direct child** of a Skeleton `btn` or `btn-icon`. Thei
 
 Choose one owner for each property: component `size`/`strokeWidth` props or local CSS. CSS width/height and `stroke-width` override SVG presentation attributes; avoid blanket global `.lucide` overrides. See [Lucide](lucide.md) for accessible controls and subtree defaults.
 
-Sources: [Lucide Svelte styling](https://lucide.dev/guide/svelte/advanced/global-styling), [pinned SVG rendering](https://unpkg.com/@lucide/svelte@1.77.0/dist/Icon.svelte), [pinned SVG attribute generation](https://unpkg.com/@lucide/svelte@1.77.0/dist/utils/buildLucideIconNode.js), [Skeleton button sizing](https://unpkg.com/@skeletonlabs/skeleton@5.0.6/src/utilities/buttons.css), [Tailwind stroke width](https://tailwindcss.com/docs/stroke-width).
+Sources: [Lucide Svelte styling](https://lucide.dev/guide/svelte/advanced/global-styling), [pinned SVG rendering](https://unpkg.com/@lucide/svelte@1.87.0/dist/Icon.svelte), [pinned SVG attribute generation](https://unpkg.com/@lucide/svelte@1.87.0/dist/utils/buildLucideIconNode.js), [Skeleton button sizing](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/utilities/buttons.css), [Tailwind stroke width](https://tailwindcss.com/docs/stroke-width).
 
 ## Typography, spacing, and responsive layout
 
-Most typography treatments are opt-in: use `h1`–`h6`, `anchor`, `blockquote`, `pre`, `kbd`, `abbr`, `cite`, `quote` (on `<q>`), `sub`, `sup`, and `time` classes on appropriate semantic elements; `ins`, `del`, and `mark` are also available. Inline `<code>` instead receives base element styling in 5.0.6, with resets inside `<pre>` and `.ec-line`; it is not an opt-in `code` utility. Preserve semantic code markup rather than treating a migration-tool warning as grounds to delete working styling. A visual class is not a semantic heading level: `<h2 class="h3">` remains a level-two heading. Choose levels from document structure and visual size separately. Font-family tokens select fonts, which must also be loaded unless they are system fonts.
+Most typography treatments are opt-in: use `h1`–`h6`, `anchor`, `blockquote`, `pre`, `kbd`, `abbr`, `cite`, `quote` (on `<q>`), `sub`, `sup`, and `time` classes on appropriate semantic elements; `ins`, `del`, and `mark` are also available. Inline `<code>` instead receives base element styling in 5.0.7, with resets inside `<pre>` and `.ec-line`; it is not an opt-in `code` utility. Preserve semantic code markup rather than treating a migration-tool warning as grounds to delete working styling. A visual class is not a semantic heading level: `<h2 class="h3">` remains a level-two heading. Choose levels from document structure and visual size separately. Font-family tokens select fonts, which must also be loaded unless they are system fonts.
 
 The pipeline is **theme token → Tailwind theme token → utility**. For example, `--typo-base--font-family` maps through `--font-typo-base` to `font-typo-base`; `--typo-base--line-height` through `--leading-typo-base` to `leading-typo-base`; and `--radius-container` to `rounded-container`. Palette `--color-primary-500` enables `bg-primary-500`, `text-primary-500`, `outline-primary-500`, and other color properties. Not every theme property has a dedicated utility: consume unmapped values directly, for example `[font-style:var(--typo-heading--font-style)]`.
 
@@ -144,7 +144,7 @@ Use the theme's spacing scale with `p-4`, `gap-4`, `space-y-4`, and related Tail
 
 Start with one column, `w-full`, and readable maximum widths; add `md:grid-cols-2` or `lg:grid-cols-3` only when content benefits. Use `min-w-0` for grid and flex children that must shrink, allow labels to wrap, and use horizontal overflow for wide data tables rather than squeezing cells or changing their semantics. Keep visual order consistent with keyboard and reading order. Check narrow widths and zoom in real browsers.
 
-Sources: [Typography](https://www.skeleton.dev/docs/svelte/design/typography), [exact typography CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.6/src/utilities/typography.css), [Spacing](https://www.skeleton.dev/docs/svelte/design/spacing), [Core API mappings](https://www.skeleton.dev/docs/svelte/get-started/core-api).
+Sources: [Typography](https://www.skeleton.dev/docs/svelte/design/typography), [exact typography CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/utilities/typography.css), [Spacing](https://www.skeleton.dev/docs/svelte/design/spacing), [Core API mappings](https://www.skeleton.dev/docs/svelte/get-started/core-api).
 
 For visual direction, hierarchy, density, and a complete responsive shell, see [design.md](design.md). These utilities implement a design; they do not choose one.
 
@@ -294,7 +294,7 @@ Sources: [Dialogs](https://www.skeleton.dev/docs/svelte/tailwind-components/dial
 
 ## Dark mode, initial paint, and hydration
 
-Media strategy is the default: CSS follows `prefers-color-scheme`. In [core 5.0.6](https://unpkg.com/@skeletonlabs/skeleton@5.0.6/src/base/globals.css), `:root` sets `color-scheme: light` and switches to `dark` through `@variant dark`. The `html` background uses `light-dark(var(--color-root-bg-light), var(--color-root-bg-dark))`; body foreground uses `light-dark(var(--typo-base--color-light), var(--typo-base--color-dark))`. Pairings likewise inherit the computed scheme. For an explicit class-based choice, define this after imports in the global stylesheet and toggle `.dark` on `<html>`:
+Media strategy is the default: CSS follows `prefers-color-scheme`. In [core 5.0.7](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/base/globals.css), `:root` sets `color-scheme: light` and switches to `dark` through `@variant dark`. The `html` background uses `light-dark(var(--color-root-bg-light), var(--color-root-bg-dark))`; body foreground uses `light-dark(var(--typo-base--color-light), var(--typo-base--color-dark))`. Pairings likewise inherit the computed scheme. For an explicit class-based choice, define this after imports in the global stylesheet and toggle `.dark` on `<html>`:
 
 ```css
 @custom-variant dark (&:where(.dark, .dark *));
@@ -312,15 +312,15 @@ CSS media mode determines the first paint without JavaScript. For a persisted ex
 
 If the preference is client-only and flashes are unacceptable, a small pre-paint head script may apply the validated value to `<html>` using the matching CSS strategy. Respect CSP and handle unavailable storage. Do not use it to replace Svelte-owned markup or derive a different initial label/icon on the browser. Keep the first server and client component renders identical, then update controls after mount if needed. CSS-only color changes do not justify suppressing hydration warnings.
 
-Sources: [pinned root/body CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.6/src/base/globals.css), [Mode](https://www.skeleton.dev/docs/svelte/guides/mode), [Tailwind color scheme](https://tailwindcss.com/docs/color-scheme), [Tailwind initial-paint guidance](https://tailwindcss.com/docs/dark-mode), [Svelte lifecycle hooks](https://svelte.dev/docs/svelte/lifecycle-hooks).
+Sources: [pinned root/body CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/base/globals.css), [Mode](https://www.skeleton.dev/docs/svelte/guides/mode), [Tailwind color scheme](https://tailwindcss.com/docs/color-scheme), [Tailwind initial-paint guidance](https://tailwindcss.com/docs/dark-mode), [Svelte lifecycle hooks](https://svelte.dev/docs/svelte/lifecycle-hooks).
 
 ## Browser support is cumulative
 
-Tailwind 4 documents Safari 16.4+, Chrome 111+, and Firefox 128+ as its baseline, not the application's complete browser matrix. Skeleton 5.0.6 uses `light-dark()` for essential root, text, and paired colors; some Tailwind-baseline browsers do not support it. Provide deliberate fallback styles where required. Optional corner shapes, disclosure animation, or route transitions must not hide content or prevent interaction where unsupported.
+Tailwind 4 documents Safari 16.4+, Chrome 111+, and Firefox 128+ as its baseline, not the application's complete browser matrix. Skeleton 5.0.7 uses `light-dark()` for essential root, text, and paired colors; some Tailwind-baseline browsers do not support it. Provide deliberate fallback styles where required. Optional corner shapes, disclosure animation, or route transitions must not hide content or prevent interaction where unsupported.
 
 [Tailwind 4.3](https://tailwindcss.com/blog/tailwindcss-v4-3) includes scrollbar utilities, `@container-size` (not `size-container`) for block-size-dependent units like `cqb`, `zoom-*`, and `tab-*`. These are optional and have their own browser support. Keep scroll affordances; CSS `zoom` is not a substitute for responsive layout or testing browser zoom. [Tailwind 4.3.5's `color-mix()` optimizer fixes](https://github.com/tailwindlabs/tailwindcss/releases/tag/v4.3.5) are build-tool fixes, not a browser-support guarantee. Native form controls also vary across browsers and operating systems despite the forms reset.
 
-Sources: [Tailwind browser baseline](https://tailwindcss.com/docs/upgrade-guide#browser-requirements), [Skeleton root CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.6/src/base/globals.css), [`light-dark()` support](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark#browser_compatibility).
+Sources: [Tailwind browser baseline](https://tailwindcss.com/docs/upgrade-guide#browser-requirements), [Skeleton root CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/base/globals.css), [`light-dark()` support](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/light-dark#browser_compatibility).
 
 ## Styling debugging checklist
 

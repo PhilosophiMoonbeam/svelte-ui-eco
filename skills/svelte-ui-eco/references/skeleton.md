@@ -1,6 +1,6 @@
 # Build with Skeleton core and styled Svelte components
 
-Skeleton provides a Tailwind-based design system (`@skeletonlabs/skeleton`) and a separate package of styled Svelte components (`@skeletonlabs/skeleton-svelte`) backed by Zag (1.48.0 in 5.0.6). Bits UI is an independent headless Svelte library. Neither component library depends on the other. Skeleton core CSS can paint native or Bits UI markup through tokens and utility classes; it does not automatically skin Bits UI parts.
+Skeleton provides a Tailwind-based design system (`@skeletonlabs/skeleton`) and a separate package of styled Svelte components (`@skeletonlabs/skeleton-svelte`) backed by Zag (1.49.0 in 5.0.7). Bits UI is an independent headless Svelte library. Neither component library depends on the other. Skeleton core CSS can paint native or Bits UI markup through tokens and utility classes; it does not automatically skin Bits UI parts.
 
 ## Choose a foundation and widget owner
 
@@ -16,10 +16,10 @@ Open the [runtime inventory](#runtime-inventory) to find a Skeleton export, the 
 For a Bun-managed app already using [Tailwind and Skeleton core](setup.md#global-css-and-dependency-scanning), add only the styled component package when the first widget needs it:
 
 ```sh
-bun add --exact @skeletonlabs/skeleton-svelte@5.0.6
+bun add --exact @skeletonlabs/skeleton-svelte@5.0.7
 ```
 
-If core is absent, follow the linked setup first. Check the [component manifest](https://registry.npmjs.org/@skeletonlabs%2Fskeleton-svelte/5.0.6) for the Svelte peer (`^5.40.0` at 5.0.6). Bits UI is not part of this installation.
+If core is absent, follow the linked setup first. Check the [component manifest](https://registry.npmjs.org/@skeletonlabs%2Fskeleton-svelte/5.0.7) for the Svelte peer (`^5.40.0` at 5.0.7). Bits UI is not part of this installation.
 
 Use the existing [Tailwind/Vite configuration](setup.md#global-css-and-dependency-scanning). In that global stylesheet, load the component CSS after core and before the chosen theme. Keep a single import per stylesheet; set `data-theme` to the imported theme on the relevant ancestor, including the portal destination if needed. Importing the framework stylesheet replaces the old manual Skeleton `dist` scan; continue registering any shared app source outside Tailwind's automatic scan.
 
@@ -48,7 +48,7 @@ Use the existing [Tailwind/Vite configuration](setup.md#global-css-and-dependenc
 
 ## Runtime inventory
 
-This is the 31-component root inventory of [`@skeletonlabs/skeleton-svelte@5.0.6`](https://unpkg.com/@skeletonlabs/skeleton-svelte@5.0.6/dist/index.js), including structural helpers and the entries marked **beta** in the 5.0.6-era catalog. It is not a count of documentation pages: linear and circular progress share `Progress`, and helpers like `Portal` count as components. Links are upstream Svelte documentation; anatomy is representative, not exhaustive. Check installed types if current docs differ.
+This is the 31-component root inventory of [`@skeletonlabs/skeleton-svelte@5.0.7`](https://unpkg.com/@skeletonlabs/skeleton-svelte@5.0.7/dist/index.js), including structural helpers and the entries marked **beta** in the 5.0.6-era catalog. It is not a count of documentation pages: linear and circular progress share `Progress`, and helpers like `Portal` count as components. Links are upstream Svelte documentation; anatomy is representative, not exhaustive. Check installed types if current docs differ.
 
 ### Layout, navigation, and disclosure
 
@@ -96,7 +96,7 @@ This is the 31-component root inventory of [`@skeletonlabs/skeleton-svelte@5.0.6
 | [`Portal`](https://www.skeleton.dev/docs/svelte/framework-components/portal.md) | Places floating anatomy outside clipping ancestors. Supports `target` and `disabled`; see the portal contract below. |
 | [`LocaleProvider`](https://www.skeleton.dev/docs/svelte/framework-components/locale-provider.md) **beta** | `<LocaleProvider locale="en-US">` and `.Context` provide locale and derived direction without a DOM wrapper. The app still owns translation and document `lang`/`dir`. |
 
-There is no `Drawer`, `Stepper`, `Select`, `Checkbox`, `Radio`, `Alert`, `Clipboard`, or `PinInput` root in 5.0.6. Do not import a name inferred from another major or from Zag. Use the roots above, a native control, or a fitting headless primitive from the [component decision guide](components.md).
+There is no `Drawer`, `Stepper`, `Select`, `Checkbox`, `Radio`, `Alert`, `Clipboard`, or `PinInput` root in 5.0.7. Do not import a name inferred from another major or from Zag. Use the roots above, a native control, or a fitting headless primitive from the [component decision guide](components.md).
 
 ## Composition contracts
 
@@ -137,11 +137,11 @@ Focus or hover the button and press Escape to check that the getter tracks the w
 
 ## Installed types and package boundaries
 
-1. Read the app manifest, resolved lockfile, and installed package metadata through the workspace's dependency layout. The 5.0.6 component package exports only `.` with types, import, Svelte, and style conditions (`dist/index.d.ts`, `dist/index.js`, `dist/index.css`). No `/composed` subpath exists. Core exports `src/index.css` through its root, `themes/*`, and metadata; presets are already in core, not a separate import.
+1. Read the app manifest, resolved lockfile, and installed package metadata through the workspace's dependency layout. The 5.0.7 component package exports only `.` with types, import, Svelte, and style conditions (`dist/index.d.ts`, `dist/index.js`, `dist/index.css`). No `/composed` subpath exists. Core exports `src/index.css` through its root, `themes/*`, and metadata; presets are already in core, not a separate import.
 2. Follow `dist/index.d.ts` or `dist/index.js` → `components/<kebab-name>/index.d.ts` or `index.js` → `modules/anatomy.d.ts` for callable roots and named parts. Read `anatomy/*.svelte.d.ts` for required props, snippets, and bindable metadata. Internal file paths are for inspection, not application imports.
-3. Read `anatomy/*.svelte` and `modules/provider.svelte.js` for actual tags, attribute merging, getter/context behavior, lifecycle, and event forwarding. For inherited behavior, use the resolved `@zag-js/<primitive>` declarations/source (Zag **1.48.0** in 5.0.6), not a direct app dependency. Account for the wrapper's omitted or narrowed props. The public `useListCollection` helper returns `ListCollection<T, never>` in this release; inferred calls do not need rewriting.
+3. Read `anatomy/*.svelte` and `modules/provider.svelte.js` for actual tags, attribute merging, getter/context behavior, lifecycle, and event forwarding. For inherited behavior, use the resolved `@zag-js/<primitive>` declarations/source (Zag **1.49.0** via `@skeletonlabs/skeleton-common@5.0.7`), not a direct app dependency. Account for the wrapper's omitted or narrowed props. The public `useListCollection` helper returns `ListCollection<T, never>` in this release; inferred calls do not need rewriting.
 4. For styles, inspect core `src/index.css` and its imports plus Svelte `dist/index.css`, which imports Common at the base layer. The bundled Navigation rail gap and QrCode Firefox output fixes do not need application workarounds: [Common 5.0.3](https://github.com/skeletonlabs/skeleton/releases/tag/@skeletonlabs%2Fskeleton-common@5.0.3), [5.0.4](https://github.com/skeletonlabs/skeleton/releases/tag/@skeletonlabs%2Fskeleton-common@5.0.4).
 
 Other runtime exports: `useAccordion`, `useAvatar`, `useCarousel`, `useCollapsible`, `useCombobox`, `useDatePicker`, `useDialog`, `useFileUpload`, `useFloatingPanel`, `useListbox`, `useMarquee`, `useMenu`, `usePagination`, `usePopover`, `useProgress`, `useQrCode`, `useRatingGroup`, `useSegmentedControl`, `useSlider`, `useSteps`, `useSwitch`, `useTabs`, `useTagsInput`, `useToggleGroup`, `useTooltip`, `useTreeView`, `useListCollection`, `createToaster`, `createTreeViewCollection`, and `parseDate`. Prop interfaces are type-only exports.
 
-Sources: [Svelte docs index](https://www.skeleton.dev/llms-svelte.txt), [5.0.6 public declarations](https://unpkg.com/@skeletonlabs/skeleton-svelte@5.0.6/dist/index.d.ts), [component export map](https://unpkg.com/@skeletonlabs/skeleton-svelte@5.0.6/package.json), [exact Portal source](https://unpkg.com/@skeletonlabs/skeleton-svelte@5.0.6/dist/components/portal/anatomy/root.svelte), [core CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.6/src/index.css). For an upgrade, use the upstream guide for the installed major, such as [v4 to v5](https://www.skeleton.dev/docs/svelte/get-started/migrate-from-v4.md), and verify rendered behavior. For a deliberate change of interaction library, see [migration](migration.md).
+Sources: [Svelte docs index](https://www.skeleton.dev/llms-svelte.txt), [5.0.7 public declarations](https://unpkg.com/@skeletonlabs/skeleton-svelte@5.0.7/dist/index.d.ts), [component export map](https://unpkg.com/@skeletonlabs/skeleton-svelte@5.0.7/package.json), [exact Portal source](https://unpkg.com/@skeletonlabs/skeleton-svelte@5.0.7/dist/components/portal/anatomy/root.svelte), [core CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/index.css). For an upgrade, use the upstream guide for the installed major, such as [v4 to v5](https://www.skeleton.dev/docs/svelte/get-started/migrate-from-v4.md), and verify rendered behavior. For a deliberate change of interaction library, see [migration](migration.md).

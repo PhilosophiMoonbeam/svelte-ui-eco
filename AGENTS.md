@@ -8,7 +8,7 @@ Start with [svelte-ui-eco](skills/svelte-ui-eco/SKILL.md) and the [Agent Skills 
 
 Start from the user task and [visual brief](skills/svelte-ui-eco/references/design.md). Keep the app's working components and design system, and use native HTML when sufficient. For a new product with no visual system, if Tailwind is acceptable, start with Tailwind 4, Skeleton core, and a calibrated theme. Add Skeleton's styled, Zag-backed Svelte widgets where they fit; don't install Bits UI by default. Choose Bits UI when bespoke markup or its managed behavior fits better, and style it with app CSS, Tailwind, or optional Skeleton core. Share theme tokens and app-owned values, not widget internals; each widget has one interaction owner. See [setup](skills/svelte-ui-eco/references/setup.md).
 
-The reference baseline is Bun 1.4.5, Svelte 5.59.1, Bits UI 2.22.0, and `@internationalized/date` 3.12.4. Standalone Svelte does not require Kit; Kit-specific guidance starts at SvelteKit 3.1 (reference 3.4.0). Reference versions are 5.0.6 for both Skeleton packages, 4.3.5 for Tailwind CSS, and 1.77.0 for `@lucide/svelte`.
+The reference baseline is Bun 1.4.5, Svelte 5.60.1, Bits UI 2.22.0, and `@internationalized/date` 3.12.4. Standalone Svelte does not require Kit; Kit-specific guidance starts at SvelteKit 3.1 (reference 3.4.1). Reference versions are 5.0.7 for both Skeleton packages, 4.3.5 for Tailwind CSS, and 1.87.0 for `@lucide/svelte`.
 
 Use the latest Bun instead of Node wherever applicable. Use Biome for repository linting and formatting.
 
