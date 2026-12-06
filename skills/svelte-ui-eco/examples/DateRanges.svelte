@@ -14,7 +14,7 @@
   let submitted = $state('No ranges reviewed yet.');
 
   function focusPickerDay(event: Event) {
-    // Bits UI 2.22 searches the document by default. Limit focus to this picker.
+    // Bits UI searches the document by default. Limit focus to this picker.
     if (event.defaultPrevented) return;
     event.preventDefault();
     requestAnimationFrame(() => {

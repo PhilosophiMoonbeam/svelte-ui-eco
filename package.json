@@ -11,8 +11,8 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@internationalized/date": "3.12.4",
-    "bits-ui": "2.22.0",
-    "svelte": "5.60.1",
+    "bits-ui": "2.24.0",
+    "svelte": "5.60.2",
     "svelte-check": "4.7.9",
     "typescript": "6.0.3"
   }

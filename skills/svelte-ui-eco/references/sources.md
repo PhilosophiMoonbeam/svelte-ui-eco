@@ -1,23 +1,24 @@
 # Sources, version baseline, and distribution
 
-Standalone modern Svelte 5 is supported. The table pins reference versions for the different paths, not a dependency list. SvelteKit-specific guidance applies to Kit `>=3.1.0`; `3.4.1` is the exact reference version, not a minimum or a dependency of standalone examples. See [setup](setup.md) to select and configure the appropriate stack.
+Standalone modern Svelte 5 is supported. The table pins reference versions for the different paths, not a dependency list. SvelteKit-specific guidance applies to Kit `>=3.1.0`; `3.5.0` is the exact reference version, not a minimum or a dependency of standalone examples. See [setup](setup.md) to select and configure the appropriate stack.
 
 | Package or runtime | Exact baseline | Role |
 | --- | --- | --- |
-| [`bits-ui`](https://registry.npmjs.org/bits-ui/2.22.0) | `2.22.0` | Independent headless primitives for bespoke markup or a better interaction fit |
-| [`svelte`](https://registry.npmjs.org/svelte/5.60.1) | `5.60.1` | Framework and compiler |
+| [`bits-ui`](https://registry.npmjs.org/bits-ui/2.24.0) | `2.24.0` | Independent headless primitives for bespoke markup or a better interaction fit |
+| [`svelte`](https://registry.npmjs.org/svelte/5.60.2) | `5.60.2` | Framework and compiler |
 | [`@internationalized/date`](https://registry.npmjs.org/@internationalized/date/3.12.4) | `3.12.4` | Bits UI peer; import its models for date and time widgets |
 | [Bun](https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5) | `1.4.5` | Reference runtime and package manager |
-| [`@sveltejs/kit`](https://registry.npmjs.org/@sveltejs/kit/3.4.1) | `3.4.1` | Kit applications only |
+| [`@sveltejs/kit`](https://registry.npmjs.org/@sveltejs/kit/3.5.0) | `3.5.0` | Kit applications only |
+| [`@sveltejs/adapter-bun`](https://registry.npmjs.org/@sveltejs/adapter-bun/1.0.3) | `1.0.3` | Official adapter for Kit applications deployed to Bun servers |
 | [`tailwindcss`](https://registry.npmjs.org/tailwindcss/4.3.5) | `4.3.5` | Styling utilities and Skeleton core peer |
 | [`@skeletonlabs/skeleton`](https://registry.npmjs.org/@skeletonlabs%2Fskeleton/5.0.7) | `5.0.7` | Tailwind-based CSS, theme tokens, and presets; no widget behavior |
 | [`@skeletonlabs/skeleton-svelte`](https://registry.npmjs.org/@skeletonlabs%2Fskeleton-svelte/5.0.7) | `5.0.7` | Styled Svelte widgets with Zag-backed behavior; no Bits UI dependency. See [Skeleton UI](skeleton.md). |
-| [`@lucide/svelte`](https://registry.npmjs.org/@lucide/svelte/1.87.0) | `1.87.0` | Optional icons |
+| [`@lucide/svelte`](https://registry.npmjs.org/@lucide/svelte/1.88.0) | `1.88.0` | Optional icons |
 
 ## Choose the authority
 
 1. Read the application's manifest, resolved lockfile, and installed package metadata. Resolve from the consuming workspace; manifest ranges are not installed versions.
-2. Prefer exact `exports`, declarations, source, and CSS for API and behavior. For Bits UI, start at the public entrypoint and follow the [2.22.0 declarations](https://unpkg.com/bits-ui@2.22.0/dist/index.d.ts) into the relevant part. Inspect the implementation for bindability, callbacks, generated markup, form inputs, and mount behavior. Internal inspection paths are not public imports.
+2. Prefer exact `exports`, declarations, source, and CSS for API and behavior. For Bits UI, start at the public entrypoint and follow the [2.24.0 declarations](https://unpkg.com/bits-ui@2.24.0/dist/index.d.ts) into the relevant part. Inspect the implementation for bindability, callbacks, generated markup, form inputs, and mount behavior. Internal inspection paths are not public imports.
 3. Use official documentation to learn anatomy, usage, and design intent. Rolling docs can describe releases newer than the app's; check each relevant contract against the resolved package. Search and Context7 are discovery tools, not authorities for exact APIs.
 4. If the network is unavailable, use the installed package and lockfile. For published evidence, read versioned package files or retrieve the registry record's `dist.tarball` for that exact version, not `latest`.
 

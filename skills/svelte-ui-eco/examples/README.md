@@ -7,13 +7,13 @@ These are mountable Svelte components, not full apps or server integrations. Dem
 | Learn a primitive's interaction and markup | [Bits UI component catalog](../references/components.md), e.g. [ChoiceInputs.svelte](ChoiceInputs.svelte) | Bits UI; `@internationalized/date` for date/time examples. No styling framework. |
 | Study a completed responsive page shell | [ResponsiveShell.svelte](ResponsiveShell.svelte), the Fieldnotes project browser | None. Native disclosure, links, and form controls with scoped CSS. |
 | Practice native form validation and recovery | [NativeForm.svelte](NativeForm.svelte), a local profile preview | None. Native inputs with local feedback and scoped CSS. |
-| Study an optional designed hybrid widget | [ThemedCalendar.svelte](ThemedCalendar.svelte), the Northlight appointment calendar | Tailwind 4, Skeleton core, Bits UI 2.22, and `@internationalized/date`. No Skeleton Svelte. Bits owns grid navigation and selection; the theme and app classes supply the visual treatment. |
+| Study an optional designed hybrid widget | [ThemedCalendar.svelte](ThemedCalendar.svelte), the Northlight appointment calendar | Tailwind 4, Skeleton core, Bits UI 2.24, and `@internationalized/date`. No Skeleton Svelte. Bits owns grid navigation and selection; the theme and app classes supply the visual treatment. |
 
 ## Install and mount
 
-Use an existing Svelte 5 app. The examples target Svelte **5.60.1**; see [setup](../references/setup.md) for the app and dependency baseline. Skip all extra packages for the responsive shell and native form.
+Use an existing Svelte 5 app. The examples target Svelte **5.60.2**; see [setup](../references/setup.md) for the app and dependency baseline. Skip all extra packages for the responsive shell and native form.
 
-- For the Bits examples, including `ThemedCalendar.svelte`, install with `bun add --exact bits-ui@2.22.0` on the Bun **1.4.5** baseline. For `Dates.svelte`, `DateRanges.svelte`, `Times.svelte`, and `ThemedCalendar.svelte`, install their direct import as well: `bun add --exact @internationalized/date@3.12.4`.
+- For the Bits examples, including `ThemedCalendar.svelte`, install with `bun add --exact bits-ui@2.24.0` on the Bun **1.4.5** baseline. For `Dates.svelte`, `DateRanges.svelte`, `Times.svelte`, and `ThemedCalendar.svelte`, install their direct import as well: `bun add --exact @internationalized/date@3.12.4`.
 - For the themed calendar, follow [Tailwind and Skeleton core setup](../references/setup.md#global-css-and-dependency-scanning), load the global stylesheet, and activate `data-theme="cerberus"` on `<html>`. The day grid uses the current light or dark color scheme. Do not add the Skeleton Svelte package or its CSS for this example.
 
 Copy the component into your app. Mount it from `src/App.svelte` in a standalone app, or from `src/routes/+page.svelte` in SvelteKit. This snippet assumes the example is beside the mounting file; change the component name and import path to match. The responsive shell supplies its own `main` landmark, so mount it outside any existing `main`.

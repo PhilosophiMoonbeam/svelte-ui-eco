@@ -1,7 +1,7 @@
 {
   "skills": {
     "svelte": {
-      "commit": "1aea0ce12f21a9ce8e01ed5434fcfa7a2793425a",
+      "commit": "edab026b3d02faeb73cc59e5a0c299ec9bdddc91",
       "computedHash": "6b3ce1e2954c2cb61e2ec2f387ba022c60e11063bc5eb371a7994887d8f1ff74",
       "skillPath": "skills/svelte/SKILL.md",
       "source": "vercel-labs/json-render",

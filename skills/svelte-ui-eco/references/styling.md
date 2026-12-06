@@ -29,7 +29,7 @@ An overlay may render through a portal outside the local DOM subtree. Theme toke
 
 [Skeleton's official Bits UI integration](https://www.skeleton.dev/docs/svelte/integrations/bits-ui) demonstrates the supported composition: import the headless `Calendar` from `bits-ui` and pass Tailwind and Skeleton classes to its rendered parts. Bits owns keyboard navigation, focus, selection mechanics, and generated ARIA/state attributes; the app owns the date value and its rules, layout, and paint. Skeleton core supplies CSS only. Do not wrap a Bits calendar in a Skeleton DatePicker root or install the Skeleton Svelte package just to style it.
 
-Follow the [Tailwind and core setup](setup.md#global-css-and-dependency-scanning): load `tailwindcss`, `@skeletonlabs/skeleton`, and your chosen theme in that order, then activate the imported theme. In the consuming workspace install `bun add --exact bits-ui@2.22.0 @internationalized/date@3.12.4` for the [ThemedCalendar example](../examples/ThemedCalendar.svelte), which imports its own date values. No `@skeletonlabs/skeleton-svelte` stylesheet or package is needed for this example. If the app already uses styled Skeleton widgets elsewhere, keep their stylesheet and separate component roots.
+Follow the [Tailwind and core setup](setup.md#global-css-and-dependency-scanning): load `tailwindcss`, `@skeletonlabs/skeleton`, and your chosen theme in that order, then activate the imported theme. In the consuming workspace install `bun add --exact bits-ui@2.24.0 @internationalized/date@3.12.4` for the [ThemedCalendar example](../examples/ThemedCalendar.svelte), which imports its own date values. No `@skeletonlabs/skeleton-svelte` stylesheet or package is needed for this example. If the app already uses styled Skeleton widgets elsewhere, keep their stylesheet and separate component roots.
 
 Apply classes to rendered parts: for example, `card bg-surface-50-950 text-surface-950-50` on `Calendar.Root` and `btn-icon preset-filled-primary-500` on `Calendar.PrevButton`. Use the actual `Calendar.Day` attributes, such as `data-selected:preset-filled-primary-500` and `data-unavailable:line-through`, to style state without reimplementing it. Map the role first: a neutral reading surface, a paired selected fill and foreground, and a distinct visible keyboard focus indicator. Check selected, unavailable, and focused states together against their actual backing surface in both color schemes. `data-theme` selects the token set; the element's computed `color-scheme` selects the sides of a pairing. If this widget is later placed in a portal, inspect both at its rendered destination rather than its Svelte parent.
 
@@ -122,7 +122,7 @@ Sources: [Colors](https://www.skeleton.dev/docs/svelte/design/colors), [Presets]
 
 ## Lucide icon styling
 
-Use icons where they improve recognition. The optional `@lucide/svelte@1.87.0` package renders inline SVG; it needs no icon stylesheet, Tailwind plugin, dependency scan, or DOM initializer. See [Lucide](lucide.md).
+Use icons where they improve recognition. The optional `@lucide/svelte@1.88.0` package renders inline SVG; it needs no icon stylesheet, Tailwind plugin, dependency scan, or DOM initializer. See [Lucide](lucide.md).
 
 The default stroke is `currentColor`, so icons inherit the surrounding foreground, including Skeleton preset contrast colors and theme changes. Prefer inherited color or a local semantic `text-*` utility to hardcoded icon colors; an explicit `color` prop sets the SVG stroke and replaces that inheritance. Check the actual foreground in both schemes rather than assuming every palette shade adapts.
 
@@ -130,7 +130,7 @@ Keep the rendered SVG a **direct child** of a Skeleton `btn` or `btn-icon`. Thei
 
 Choose one owner for each property: component `size`/`strokeWidth` props or local CSS. CSS width/height and `stroke-width` override SVG presentation attributes; avoid blanket global `.lucide` overrides. See [Lucide](lucide.md) for accessible controls and subtree defaults.
 
-Sources: [Lucide Svelte styling](https://lucide.dev/guide/svelte/advanced/global-styling), [pinned SVG rendering](https://unpkg.com/@lucide/svelte@1.87.0/dist/Icon.svelte), [pinned SVG attribute generation](https://unpkg.com/@lucide/svelte@1.87.0/dist/utils/buildLucideIconNode.js), [Skeleton button sizing](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/utilities/buttons.css), [Tailwind stroke width](https://tailwindcss.com/docs/stroke-width).
+Sources: [Lucide Svelte styling](https://lucide.dev/guide/svelte/advanced/global-styling), [pinned SVG rendering](https://unpkg.com/@lucide/svelte@1.88.0/dist/Icon.svelte), [pinned SVG attribute generation](https://unpkg.com/@lucide/svelte@1.88.0/dist/utils/buildLucideIconNode.js), [Skeleton button sizing](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/utilities/buttons.css), [Tailwind stroke width](https://tailwindcss.com/docs/stroke-width).
 
 ## Typography, spacing, and responsive layout
 

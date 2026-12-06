@@ -11,21 +11,24 @@ Choose standalone Svelte or SvelteKit based on application requirements, not com
 
 | Package or tool | Baseline |
 | --- | --- |
-| Svelte | `5.60.1` |
-| Bits UI (optional headless widgets) | `2.22.0` |
+| Svelte | `5.60.2` |
+| Bits UI (optional headless widgets) | `2.24.0` |
 | `@internationalized/date` (declare directly when imported) | `3.12.4` |
 | Bun | `1.4.5` |
 | Vite / `@sveltejs/vite-plugin-svelte` | `8.4.1` / `7.3.3` |
-| SvelteKit (only for Kit projects) / `@sveltejs/adapter-auto` (greenfield) | `3.4.1` / `9.0.0` |
+| SvelteKit (only for Kit projects) | `3.5.0` |
+| Official `@sveltejs/adapter-bun` (new Kit apps deploying to Bun) | `1.0.3` |
 | TypeScript / `svelte-check` (optional Kit tooling) | `6.0.3` / `4.7.9` |
 | Tailwind CSS / `@tailwindcss/vite` (optional styling) | `4.3.5` each |
 | `@skeletonlabs/skeleton` (optional themes and CSS utilities) | `5.0.7` |
 | `@skeletonlabs/skeleton-svelte` (optional styled components) | `5.0.7` |
-| `@lucide/svelte` (optional icons) | `1.87.0` |
+| `@lucide/svelte` (optional icons) | `1.88.0` |
 
-The [Bits UI 2.22.0 manifest](https://unpkg.com/bits-ui@2.22.0/package.json) declares peers `svelte@^5.33.0` and `@internationalized/date@^3.8.1`. The package manager may resolve the date peer automatically; explicitly declare `@internationalized/date` in any app or workspace package that imports date or time values/types. Do not depend on a hoisted peer.
+The [Bits UI 2.24.0 manifest](https://unpkg.com/bits-ui@2.24.0/package.json) declares peers `svelte@^5.33.0` and `@internationalized/date@^3.8.1`. The package manager may resolve the date peer automatically; explicitly declare `@internationalized/date` in any app or workspace package that imports date or time values/types. Do not depend on a hoisted peer.
 
-The Kit instructions target **Kit 3.1+**; the exact baseline is [Kit 3.4.1](https://registry.npmjs.org/@sveltejs/kit/3.4.1) with Svelte `^5.57.1`, Vite `^8.0.12`, Svelte Vite plugin `^7.0.0`, and optional TypeScript `^6.0.0`. Use TypeScript `6.0.3`: [svelte-check 4.7.9](https://registry.npmjs.org/svelte-check/4.7.9) accepts TypeScript 5 or 6, but Kit accepts only TypeScript 6 when installed. This Kit boundary does not apply to standalone Svelte.
+The Kit instructions target **Kit 3.1+**; the exact baseline is [Kit 3.5.0](https://registry.npmjs.org/@sveltejs/kit/3.5.0) with Svelte `^5.57.1`, Vite `^8.0.12`, Svelte Vite plugin `^7.0.0`, and optional TypeScript `^6.0.0 || ^7.1.0`. Keep TypeScript `6.0.3`: stable TypeScript `7.0.2` satisfies neither Kit's range nor [svelte-check 4.7.9](https://registry.npmjs.org/svelte-check/4.7.9), which accepts TypeScript 5 or 6. This Kit boundary does not apply to standalone Svelte.
+
+The [official Bun adapter 1.0.3](https://registry.npmjs.org/@sveltejs/adapter-bun/1.0.3) declares a Kit peer of `^3.0.0-next.0` and a Bun engine of `>=1.4.0`; the Kit and Bun pins above satisfy both.
 
 Use Bun for baseline project commands. For an explicitly Node-targeted production adapter, verify its runtime requirements as well as the toolchain engines: Kit requires `>=22.17`, the [Svelte Vite plugin 7.3.3](https://registry.npmjs.org/@sveltejs/vite-plugin-svelte/7.3.3) requires `^20.19 || ^22.12 || >=24`, and [Vite 8.4.1](https://registry.npmjs.org/vite/8.4.1) requires `^20.19 || >=22.12`. The three ranges intersect at Node 22.17+ within 22.x, or 24+.
 
@@ -35,12 +38,12 @@ Pins and a committed lockfile define a reproducible dependency set, not a guaran
 
 Inspect the app's manifest, lockfile, installed versions, scripts, Vite settings, entry point or root layout, and global styles. Keep the existing compatible toolchain, adapter, and package manager. Do not add a second lockfile.
 
-In a Bun workspace, `bun pm ls` inspects installed versions and `bun info @sveltejs/kit@3.4.1 peerDependencies` reads exact published metadata without updating dependencies. Compare that metadata with the consuming app's manifest and lockfile; do not force conflicting peers. If an install hook needs changes outside scope, report the prerequisite instead of proceeding or masking the failure.
+In a Bun workspace, `bun pm ls` inspects installed versions and `bun info @sveltejs/kit@3.5.0 peerDependencies` reads exact published metadata without updating dependencies. Compare that metadata with the consuming app's manifest and lockfile; do not force conflicting peers. If an install hook needs changes outside scope, report the prerequisite instead of proceeding or masking the failure.
 
 If the app needs Bits UI, install it in the consuming workspace:
 
 ```sh
-bun add --exact bits-ui@2.22.0
+bun add --exact bits-ui@2.24.0
 ```
 
 When the workspace imports `@internationalized/date`, add it directly:
@@ -59,7 +62,7 @@ With Bun `1.4.5`, create a minimal Vite app without Kit, a widget library, or a 
 mkdir my-svelte-app
 cd my-svelte-app
 printf '%s\n' '{"private":true,"type":"module","packageManager":"bun@1.4.5"}' > package.json
-bun add --dev --exact svelte@5.60.1 vite@8.4.1 @sveltejs/vite-plugin-svelte@7.3.3
+bun add --dev --exact svelte@5.60.2 vite@8.4.1 @sveltejs/vite-plugin-svelte@7.3.3
 mkdir -p src
 ```
 
@@ -106,7 +109,7 @@ bunx --bun vite
 
 Commit `bun.lock`. See [Vite's project entry documentation](https://vite.dev/guide/).
 
-For a standalone app that already owns an SSR entry, use `hydrate` on server-rendered markup rather than calling `mount` on it. [Svelte 5.59.1](https://github.com/sveltejs/svelte/releases/tag/svelte@5.59.1) aligned the `mount` and `hydrate` type parameters so a union of the two is callable in a shared entry point. The 5.60.1 baseline includes that alignment; Kit still owns its own hydration.
+For a standalone app that already owns an SSR entry, use `hydrate` on server-rendered markup rather than calling `mount` on it. [Svelte 5.59.1](https://github.com/sveltejs/svelte/releases/tag/svelte@5.59.1) aligned the `mount` and `hydrate` type parameters so a union of the two is callable in a shared entry point. The 5.60.2 baseline includes that alignment; Kit still owns its own hydration.
 
 ## Greenfield SvelteKit
 
@@ -117,7 +120,7 @@ bunx --bun sv@1.7.1 create --template minimal --types ts --no-add-ons --no-insta
 cd my-kit-app
 ```
 
-For JavaScript, use `--no-types` instead of `--types ts`. Before the first `bun add`, apply the TypeScript (or JavaScript) and Vite configuration below (`vite.config.js` for JavaScript), remove any obsolete `svelte.config.*`, and merge these fields into the scaffold manifest. Keep the other scripts and `"type": "module"`. The install hook runs Kit sync, which reads the Vite config.
+For JavaScript, use `--no-types` instead of `--types ts`. Before the first install, delete `@sveltejs/adapter-auto` from the scaffold's `devDependencies` in `package.json`. Apply the TypeScript (or JavaScript) and Vite configuration below (`vite.config.js` for JavaScript), remove any obsolete `svelte.config.*`, and merge these fields into the scaffold manifest. Keep the other scripts and `"type": "module"`. The install hook runs Kit sync, which reads the Vite config.
 
 ```json
 {
@@ -128,15 +131,28 @@ For JavaScript, use `--no-types` instead of `--types ts`. Before the first `bun 
 }
 ```
 
-Install only the Kit baseline in the application workspace:
+For a new app deploying to Bun, install the Kit baseline with the official `@sveltejs/adapter-bun` package in the application workspace:
 
 ```sh
-bun add --dev --exact svelte@5.60.1 @sveltejs/kit@3.4.1 vite@8.4.1 @sveltejs/vite-plugin-svelte@7.3.3 typescript@6.0.3 svelte-check@4.7.9 @sveltejs/adapter-auto@9.0.0
+bun add --dev --exact svelte@5.60.2 @sveltejs/kit@3.5.0 vite@8.4.1 @sveltejs/vite-plugin-svelte@7.3.3 typescript@6.0.3 svelte-check@4.7.9 @sveltejs/adapter-bun@1.0.3
 ```
 
-In an app without TypeScript tooling, omit `typescript` and `svelte-check`. Inspect remaining scaffold dependencies for incompatible peers and commit `bun.lock`. Keep an existing explicit deployment adapter rather than replacing it with adapter-auto; adapter-auto 9 detects Cloudflare Workers, not Pages.
+In an app without TypeScript tooling, omit `typescript` and `svelte-check`. If production does not run on Bun, substitute the target-specific adapter in both the install command and the Vite config, and follow that adapter's deployment instructions. Using Bun to install dependencies does not require using it in production. Keep any compatible explicit adapter in an existing app; don't switch it as part of UI setup. If maintaining an `adapter-auto` deployment, note that version 9 detects Cloudflare Workers, not Pages. Inspect remaining scaffold dependencies for incompatible peers and commit `bun.lock`.
 
 Use the native component in [First interactive check](#first-interactive-check) as `src/routes/+page.svelte`, then run `bun run --bun dev`. Kit owns hydration; do not add a manual mount entry.
+
+### Build and run the production Bun server
+
+With the official adapter configured, build using Bun itself: the adapter calls Bun's build API, so `--bun` must override Vite's Node shebang. Run the generated server, not `vite preview`:
+
+```sh
+bun run --bun build
+HOST=127.0.0.1 PORT=4000 ORIGIN=http://127.0.0.1:4000 bun ./build
+```
+
+Open `http://127.0.0.1:4000`. On plain HTTP, set `ORIGIN` to the exact scheme, host and port used by the browser. Without a configured origin, the adapter assumes HTTPS by default; a mismatch can cause Kit to reject native form POSTs as cross-origin. Exercise the [form recipe](sveltekit.md#native-form-actions-with-progressive-enhancement) against this server with JavaScript disabled as well as enabled. In deployment, use the actual public origin, which may differ from the listener behind a proxy.
+
+Deploy the `build` directory, the app's `package.json`, and any production dependencies. To install only production dependencies in the deployment directory, copy `bun.lock` alongside the manifest and run `bun install --production --frozen-lockfile`. See the [official Bun adapter guide](https://svelte.dev/docs/kit/adapter-bun/llms.txt) for deployment and trusted proxy settings.
 
 ## First interactive check
 
@@ -186,7 +202,7 @@ Set up [Tailwind and Skeleton core](#global-css-and-dependency-scanning), activa
 Choose this path for application-authored markup and styling. Install only the component package; this example does not directly import the date peer:
 
 ```sh
-bun add --exact bits-ui@2.22.0
+bun add --exact bits-ui@2.24.0
 ```
 
 Replace the native component with:
@@ -219,7 +235,7 @@ For either managed accordion, Tab to the first trigger and press Enter or Space.
 ## Lucide when icons are useful
 
 ```sh
-bun add --exact @lucide/svelte@1.87.0
+bun add --exact @lucide/svelte@1.88.0
 ```
 
 Lucide supplies inline SVG, not interaction, and needs no CSS import or browser initializer. See [Lucide](lucide.md) for imports, accessible use, and the separately optional [Lab pattern](lucide-patterns.md#custom-icon-data-and-lab). For route lists and layout context, see [SvelteKit integration](sveltekit.md#lucide-rendering-and-subtree-scope).
@@ -244,16 +260,16 @@ The application's root `tsconfig.json` (or `jsconfig.json` for JavaScript) must 
 
 For an existing project, merge these fields into its configuration rather than replacing the file: preserve application `compilerOptions` and other supported settings, retain additional source and test paths in `include`, and retain existing exclusions alongside `src/service-worker`. `$app/tsconfig` supplies essential `isolatedModules` and `verbatimModuleSyntax` options; do not disable them when merging. If the project has a TypeScript service worker, give it a separate `src/service-worker/tsconfig.json` extending `$app/tsconfig/service-worker`, as described in the same migration guide.
 
-Sources: [Kit 3 `$app/tsconfig` migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-tsconfig), [exact 3.4.1 tsconfig generator](https://unpkg.com/@sveltejs/kit@3.4.1/src/core/sync/write_tsconfig/index.js).
+Sources: [Kit 3 `$app/tsconfig` migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-tsconfig), [exact 3.5.0 tsconfig generator](https://unpkg.com/@sveltejs/kit@3.5.0/src/core/sync/write_tsconfig/index.js).
 
 ### Vite integration
 
-Kit `>=3.1.0` no longer supports `svelte.config.js`. Move its `kit` options to the object passed to `sveltekit()`; put `preprocess`, `compilerOptions`, and other supported Svelte options alongside them. Preserve the deployment adapter, review removed or renamed options, then remove the obsolete configuration file. This greenfield configuration does not include a CSS processor:
+Kit `>=3.1.0` no longer supports `svelte.config.js`. Move its `kit` options to the object passed to `sveltekit()`; put `preprocess`, `compilerOptions`, and other supported Svelte options alongside them. Preserve an existing deployment adapter, review removed or renamed options, then remove the obsolete configuration file. This greenfield configuration targets Bun and does not include a CSS processor:
 
 `vite.config.ts`:
 
 ```ts
-import adapter from '@sveltejs/adapter-auto';
+import adapter from '@sveltejs/adapter-bun';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
@@ -264,7 +280,7 @@ export default defineConfig({
 
 If existing components require `vitePreprocess()`, keep its import from `@sveltejs/vite-plugin-svelte` and pass `preprocess: vitePreprocess()` to `sveltekit(...)`. Migrate Kit 3 module imports as described below; moving configuration alone is insufficient.
 
-Sources: [Kit 3 configuration migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#Configuration), [exact Kit 3.4.1 declarations](https://unpkg.com/@sveltejs/kit@3.4.1/types/index.d.ts).
+Sources: [Kit 3 configuration migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#Configuration), [exact Kit 3.5.0 declarations](https://unpkg.com/@sveltejs/kit@3.5.0/types/index.d.ts).
 
 ### Kit 3 package imports and environment
 
@@ -280,13 +296,13 @@ Sources: [Kit 3 configuration migration](https://svelte.dev/docs/kit/migrating-t
 
 Replace every `$lib/...` import and re-export with `#lib/...`, including in wrappers, tests, and shared helpers. Include the actual filename extension: `src/lib/components/ProfileCard.svelte` becomes `#lib/components/ProfileCard.svelte`; `src/lib/utils.ts` becomes `#lib/utils.ts` (or `.js` for a JavaScript file). The mapping does not create files or infer directory indexes. If callers import bare `$lib`, also map `"#lib": "./src/lib/index.ts"` (or `.js`) to the real barrel file and migrate those callers to `#lib`. Remove obsolete `files.lib` and `$lib` alias overrides; for a custom library directory, point the package mapping at that directory instead. Do not add a `$lib` compatibility alias.
 
-Use `$app/env` instead of `$app/environment`. The [compatibility module shipped in Kit 3.4.1](https://unpkg.com/@sveltejs/kit@3.4.1/src/runtime/app/environment/index.js) still re-exports `$app/env` and warns in development. The public `browser`, `building`, `dev`, and `version` exports remain available:
+Use `$app/env` instead of `$app/environment`. The [compatibility module shipped in Kit 3.5.0](https://unpkg.com/@sveltejs/kit@3.5.0/src/runtime/app/environment/index.js) still re-exports `$app/env` and warns in development. The public `browser`, `building`, `dev`, and `version` exports remain available:
 
 ```ts
 import { browser, building, dev, version } from '$app/env';
 ```
 
-`$app/stores` is removed: migrate to read-only rune-reactive `$app/state`, not `$page`/`subscribe`/`set`. For environment configuration, export `variables = defineEnvVars({...})` from `src/env.ts`/`.js`, importing `defineEnvVars` from `@sveltejs/kit/env`; public/static default false. Runtime values are read at startup, not per request; without a schema values must exist but may be empty. Keep private values out of browser imports; public values are deliberately exposed. Sources: [Kit 3 import migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3), [environment variables](https://svelte.dev/docs/kit/environment-variables), [exact 3.4.1 declarations](https://unpkg.com/@sveltejs/kit@3.4.1/types/index.d.ts).
+`$app/stores` is removed: migrate to read-only rune-reactive `$app/state`, not `$page`/`subscribe`/`set`. For environment configuration, export `variables = defineEnvVars({...})` from `src/env.ts`/`.js`, importing `defineEnvVars` from `@sveltejs/kit/env`; public/static default false. Runtime values are read at startup, not per request; without a schema values must exist but may be empty. Keep private values out of browser imports; public values are deliberately exposed. Sources: [Kit 3 import migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3), [environment variables](https://svelte.dev/docs/kit/environment-variables), [exact 3.5.0 declarations](https://unpkg.com/@sveltejs/kit@3.5.0/types/index.d.ts).
 
 ## Global CSS and dependency scanning
 

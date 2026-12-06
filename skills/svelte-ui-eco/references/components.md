@@ -30,7 +30,7 @@ Start with native HTML. Choose Bits UI when the interaction calls for more than 
 | [Dialog](https://www.bits-ui.com/docs/components/dialog/llms.txt) | Present a named modal task; use native `<dialog>` when its behavior is sufficient or Popover when the surrounding UI should remain usable. | [Overlays.svelte](../examples/Overlays.svelte) |
 | [Link Preview](https://www.bits-ui.com/docs/components/link-preview/llms.txt) | Preview a real link's destination; make it supplementary, never the only source of information. | [Overlays.svelte](../examples/Overlays.svelte) |
 | [Popover](https://www.bits-ui.com/docs/components/popover/llms.txt) | Open a contextual surface with controls; use Tooltip for short, noninteractive hints. | [Overlays.svelte](../examples/Overlays.svelte) |
-| [Tooltip](https://www.bits-ui.com/docs/components/tooltip/llms.txt) | Supplement a named trigger with short hover/focus help; keep essential instructions visible and interactive content out. | [Overlays.svelte](../examples/Overlays.svelte) |
+| [Tooltip](https://www.bits-ui.com/docs/components/tooltip/llms.txt) | Supplement a named trigger with short hover/focus help; keep essential instructions visible and interactive content out. In Bits UI 2.23+, an open tooltip closes when disabled via its Root or inherited Provider setting. | [Overlays.svelte](../examples/Overlays.svelte) |
 
 ## Form controls and selection
 
@@ -48,6 +48,8 @@ Start with native HTML. Choose Bits UI when the interaction calls for more than 
 | [Toggle](https://www.bits-ui.com/docs/components/toggle/llms.txt) | Represent one pressed tool or mode such as Bold; use a normal button for a one-shot command. | [ValueInputs.svelte](../examples/ValueInputs.svelte) |
 | [Toggle Group](https://www.bits-ui.com/docs/components/toggle-group/llms.txt) | Group related pressed tools or modes; use Radio Group for mutually exclusive form choices. | [ValueInputs.svelte](../examples/ValueInputs.svelte) |
 
+Keep ordinary text fields native. If a Bits UI form wrapper needs `child` delegation and a bindable string value, Bits UI 2.23+ provides [Input](https://www.bits-ui.com/docs/components/input/llms.txt) and [Textarea](https://www.bits-ui.com/docs/components/textarea/llms.txt).
+
 ## Date and time
 
 | Component docs | Choose it when / use something else when | Example |
@@ -60,6 +62,8 @@ Start with native HTML. Choose Bits UI when the interaction calls for more than 
 | [Range Calendar](https://www.bits-ui.com/docs/components/range-calendar/llms.txt) | Let users see and select an interval in an always-visible calendar; use Calendar if there is no second endpoint. | [DateRanges.svelte](../examples/DateRanges.svelte) |
 | [Time Field](https://www.bits-ui.com/docs/components/time-field/llms.txt) | Edit one time of day as segments; use native time input when its platform behavior is sufficient. | [Times.svelte](../examples/Times.svelte) |
 | [Time Range Field](https://www.bits-ui.com/docs/components/time-range-field/llms.txt) | Edit connected start/end times; define overnight policy separately and use independent fields for unrelated times. | [Times.svelte](../examples/Times.svelte) |
+
+In Bits UI 2.23+, set `headingLevel` on `Calendar.Root` or `DatePicker.Root` to fit the visually hidden calendar heading into the surrounding heading hierarchy (default `2`).
 
 ## Display and layout
 

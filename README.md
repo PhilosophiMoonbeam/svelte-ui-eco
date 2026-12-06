@@ -26,19 +26,20 @@ Follow the [skills CLI](https://github.com/vercel-labs/skills) prompts to select
 
 ## Compatibility
 
-Standalone modern Svelte 5 is supported. SvelteKit 3.1+ applies only to Kit-specific guidance; Kit 3.4.1 is the exact reference version, not the minimum. Retain a compatible existing toolchain and inspect the application's resolved versions before adapting examples.
+Standalone modern Svelte 5 is supported. SvelteKit 3.1+ applies only to Kit-specific guidance; Kit 3.5.0 is the exact reference version, not the minimum. For a new Kit project targeting a Bun server, use the official Bun adapter. Retain a compatible existing toolchain and adapter for other deployment targets.
 
 | Package or tool | Reference version | Role |
 | --- | --- | --- |
 | Bun | 1.4.5 | Repository tooling and installation examples |
-| Svelte | 5.60.1 | Framework |
-| Bits UI | 2.22.0 | Headless behavior for custom markup or interactions |
+| Svelte | 5.60.2 | Framework |
+| Bits UI | 2.24.0 | Headless behavior for custom markup or interactions |
 | `@internationalized/date` | 3.12.4 | Date and time examples only |
-| `@sveltejs/kit` | 3.4.1 | Kit-specific guidance only |
+| `@sveltejs/kit` | 3.5.0 | Kit-specific guidance only |
+| `@sveltejs/adapter-bun` | 1.0.3 | Production server for Bun-targeted Kit projects |
 | `@skeletonlabs/skeleton` | 5.0.7 | Tailwind-based themes, tokens, and presets |
 | `@skeletonlabs/skeleton-svelte` | 5.0.7 | Styled widgets with Zag-backed behavior |
 | `tailwindcss` | 4.3.5 | Styling utilities and the base for Skeleton core |
-| `@lucide/svelte` | 1.87.0 | Optional icons |
+| `@lucide/svelte` | 1.88.0 | Optional icons |
 
 ## Find the right guidance
 

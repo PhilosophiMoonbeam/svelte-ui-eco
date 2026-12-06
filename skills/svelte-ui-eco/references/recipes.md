@@ -22,7 +22,7 @@ See [DisclosureNavigation.svelte](../examples/DisclosureNavigation.svelte), [Ove
 
 ## Scope date picker opening focus when calendars coexist
 
-In pinned Bits UI 2.22.0, DatePicker and DateRangePicker's default opening focus can search the whole document. Leave it alone unless you can reproduce focus landing in an unrelated calendar when multiple grids are mounted.
+In pinned Bits UI 2.24.0, Date Picker and Date Range Picker still look for the focused day across the document by default. Leave the default alone unless you can reproduce focus landing in an unrelated calendar when multiple grids are mounted.
 
 [Dates.svelte](../examples/Dates.svelte) and [DateRanges.svelte](../examples/DateRanges.svelte) each render two grids. Their `onOpenAutoFocus` handlers cancel only the opening default with `event.preventDefault()`. On the next animation frame they query the opening picker's bound `Content` ref for its roving day (`[data-bits-day][tabindex="0"]`) and focus it without scrolling, falling back to the content itself. Leave close autofocus and dismissal behavior intact.
 
