@@ -7,10 +7,10 @@ An unofficial [Agent Skill](https://agentskills.io) for designing and building a
 Start with the user task and the look and feel it calls for. Use native HTML when it does the job, then choose the smallest stack that fits:
 
 - **Existing app:** Keep its visual style and working components. A visual refresh is not a reason to change libraries.
-- **New product with no design system:** If Tailwind fits the project, start with Tailwind 4 and Skeleton core. Calibrate a theme on one real screen, then add Skeleton's styled Svelte components where they fit. Don't install Bits UI by default.
-- **Custom markup or interaction:** Choose Bits UI when its unstyled components are a better fit. Style them with app CSS, Tailwind, or Skeleton core if you want its themes and tokens.
+- **New product with no design system:** If Tailwind fits the project, start with Tailwind 4 and Skeleton core. Calibrate a theme on one real screen.
+- **Interactions that need more than a native control:** Add a Skeleton Svelte widget when its managed keyboard, focus, or selection behavior fits the task.
 
-Tailwind provides styling utilities; Skeleton core adds theme tokens and presets for choices such as colors, typography, and component treatments. Skeleton's separate Svelte package supplies styled widgets with managed behavior. Bits UI supplies behavior such as keyboard navigation and focus management, but the app supplies the look. A demo's colors, type, and layout are design choices, not reasons to install its interaction library. The two widget libraries are independent: share theme tokens and app values, but let one library own each widget.
+Skeleton 5.0.7 is the maintained UI system covered here. Tailwind provides styling utilities, and Skeleton core adds theme tokens and presets for choices such as colors, typography, and component treatments. Skeleton's separate Svelte package supplies styled widgets with managed behavior. A demo's colors, type, and layout are design choices, not reasons to add a widget dependency.
 
 ## Install the skill
 
@@ -32,22 +32,22 @@ Standalone modern Svelte 5 is supported. SvelteKit 3.1+ applies only to Kit-spec
 | --- | --- | --- |
 | Bun | 1.4.5 | Repository tooling and installation examples |
 | Svelte | 5.60.2 | Framework |
-| Bits UI | 2.24.0 | Headless behavior for custom markup or interactions |
-| `@internationalized/date` | 3.12.4 | Date and time examples only |
+| `@internationalized/date` | 3.12.4 | Direct dependency of the themed calendar example |
 | `@sveltejs/kit` | 3.5.0 | Kit-specific guidance only |
 | `@sveltejs/adapter-bun` | 1.0.3 | Production server for Bun-targeted Kit projects |
 | `@skeletonlabs/skeleton` | 5.0.7 | Tailwind-based themes, tokens, and presets |
 | `@skeletonlabs/skeleton-svelte` | 5.0.7 | Styled widgets with Zag-backed behavior |
 | `tailwindcss` | 4.3.5 | Styling utilities and the base for Skeleton core |
+| `@tailwindcss/forms` | 0.5.11 | Optional reset for Skeleton-styled native fields |
 | `@lucide/svelte` | 1.88.0 | Optional icons |
 
 ## Find the right guidance
 
-Start with the [skill entrypoint](skills/svelte-ui-eco/SKILL.md) and its task router. Use [Design](skills/svelte-ui-eco/references/design.md) to set the visual brief before choosing libraries, [setup](skills/svelte-ui-eco/references/setup.md) for dependency choices, and [migration](skills/svelte-ui-eco/references/migration.md) when replacing old wrappers.
+Start with the [skill entrypoint](skills/svelte-ui-eco/SKILL.md). Use [Design](skills/svelte-ui-eco/references/design.md) for the visual brief and [Architecture](skills/svelte-ui-eco/references/architecture.md) to plan theme, markup, interaction ownership, and state boundaries. The [component chooser](skills/svelte-ui-eco/references/components.md) and [Skeleton runtime inventory](skills/svelte-ui-eco/references/skeleton.md) help pick a native control or a supported widget.
 
-Use the [Bits UI catalog](skills/svelte-ui-eco/references/components.md) to find native alternatives or headless primitives. Use the [Skeleton UI guide](skills/svelte-ui-eco/references/skeleton.md) for styled widgets, including Toast, Carousel, and FileUpload. The [recipes](skills/svelte-ui-eco/references/recipes.md) and [example mounting guide](skills/svelte-ui-eco/examples/README.md) include standalone examples that do not require Skeleton, Tailwind, or Lucide. For a hybrid, see the [local themed Bits Calendar](skills/svelte-ui-eco/examples/ThemedCalendar.svelte) and [Skeleton's upstream integration guide](https://www.skeleton.dev/docs/svelte/integrations/bits-ui); the upstream guide illustrates the styling approach, not the current version pins.
+The [example mounting guide](skills/svelte-ui-eco/examples/README.md) covers nine standalone components, from a native page shell and form to a release handoff, editable overlays, scheduling, preference controls, semantic display, and theme preview. None requires Kit or an icon library. Only the inline `ThemedCalendar` needs a direct `@internationalized/date` dependency.
 
-Use the [Skeleton recipes](skills/svelte-ui-eco/references/skeleton-recipes.md) and [version-specific upgrade guide](skills/svelte-ui-eco/references/skeleton-migration.md) when maintaining a Skeleton app. The examples index includes a responsive shell and a native form. Historical runtime observations are kept separately from current API guidance.
+For focused widget patterns, copy one of the [eight complete Skeleton recipes](skills/svelte-ui-eco/references/skeleton-recipes.md). Use [setup](skills/svelte-ui-eco/references/setup.md) for dependency decisions and the [Skeleton upgrade guide](skills/svelte-ui-eco/references/skeleton-migration.md) for version-specific changes.
 
 Check installed declarations before applying a rolling documentation example. See [sources](skills/svelte-ui-eco/references/sources.md) for upstream links and evidence limits.
 

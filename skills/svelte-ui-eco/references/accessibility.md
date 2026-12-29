@@ -1,6 +1,6 @@
 # Accessibility and browser verification
 
-Use native HTML where it meets the interaction. Use [Bits UI](bits-ui.md) for managed keyboard, selection, focus, and overlay behavior. CSS classes, including optional Skeleton classes, change appearance, not roles, names, disabled behavior, validation, or focus management.
+Use native HTML where it meets the interaction. Use [Skeleton Svelte](skeleton.md) when a widget needs managed keyboard, selection, focus, or overlay behavior. CSS classes, including Skeleton core utilities, change appearance, not roles, names, disabled behavior, validation, or focus management.
 
 ## Preserve native semantics and names
 
@@ -40,13 +40,13 @@ For a dynamically updated nonurgent result, use a persistent `role="status"` reg
 
 For asynchronous work, show a pending state promptly, prevent unintended duplicate submissions, and preserve entered values on failure. Report success only after confirmation; an explicit optimistic flow needs rollback. Keep errors near the affected controls and expose waiting/result messages without moving focus to decorative feedback. Do not invent progress percentages or delay completion to finish an animation. `role="status"` already implies polite announcements.
 
-For an asynchronous Bits UI `Combobox`, label the input and preserve generated input, listbox, and item relationships. Keep waiting, empty, and failed states visibly distinct; if you add status announcements, check for duplication and interruption during keyboard navigation.
+For an asynchronous Skeleton `Combobox`, use `Combobox.Label` with the input and preserve the generated listbox and option relationships. Keep waiting, empty, and failed states visibly distinct. The widget can announce loading, result counts, and no results; announce application errors separately without repeating those messages or interrupting keyboard navigation. See [async filtering](recipes.md#own-async-filtering-independently-from-selection).
 
 Sources: [WAI Form Notifications](https://www.w3.org/WAI/tutorials/forms/notifications/), [WCAG Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html).
 
 ## Standalone native form
 
-[NativeForm.svelte](../examples/NativeForm.svelte) is a complete local profile preview. Copy it into an existing Svelte 5.60.2 app and render `<NativeForm />` from a page, or mount it twice to exercise reusable IDs. It needs only Svelte, not Bits UI, Skeleton, Tailwind, or a server. The scoped palette works without a theme; see [optional theming](design.md#optional-theming) to adapt it.
+[NativeForm.svelte](../examples/NativeForm.svelte) is a complete local profile preview. Copy it into an existing Svelte 5.60.2 app and render `<NativeForm />` from a page, or mount it twice to exercise reusable IDs. It needs only Svelte, with no Skeleton, Tailwind, or server. The scoped palette works without a theme; see [optional theming](design.md#optional-theming) to adapt it.
 
 The form has visible labels and help, native required text and email inputs, autocomplete hints, a length limit, and native submit and reset buttons. It deliberately uses `novalidate` so its submit handler can show linked errors together rather than competing with browser validation popups. It checks the email input's native validity, rejects an empty or whitespace-only display name, and trims its outer whitespace for the preview without modifying the input. The length limit includes spaces. Failed submissions preserve the entered values and any last successful preview.
 
@@ -58,7 +58,7 @@ The local handlers send no request and write no storage. Until mounting, the dis
 
 ## Managed interactions and native alternatives
 
-Use Bits UI `Dialog` for a managed modal and `AlertDialog` for a consequential prompt that needs an explicit response. Provide a visible title, concise description where helpful, and a working close or cancel action. Prefer the least destructive initial action for destructive confirmations. A live `role="alert"` announces an important update; it is not an `alertdialog` and must not capture focus. See [overlays](../examples/Overlays.svelte).
+Use Skeleton `Dialog` for a managed modal. Provide a visible `Dialog.Title`, concise `Dialog.Description` where helpful, and a working close or cancel action. For a consequential prompt that requires a response, use `role="alertdialog"` on `Dialog`, prevent outside-click dismissal with `closeOnInteractOutside={false}`, and prefer the least destructive initial action. A live `role="alert"` announces an important update; it is not an `alertdialog` and must not capture focus. See the [Dialog recipe](skeleton-recipes.md#dialog-strategy-dialog-including-drawer-styling).
 
 For a simple native `<dialog>`, `showModal()` provides top-layer modality; `show()` and the `open` attribute do not. Use `close()` or a `method="dialog"` form to close it. Styling does not confer modality. Check animation, newer invoker attributes, and light-dismiss support separately from basic dialog support; keep an explicit dismissal and an ordinary route or inline path for essential content when necessary.
 
@@ -70,18 +70,17 @@ For a modal dialog, verify all of these:
 - Closing normally restores focus to the invoking control, or to a logical successor if that control was removed.
 - The dialog has an accessible name through its visible title (`aria-labelledby`) or an explicit label. Use `aria-modal="true"` only when the implementation actually enforces modality. Avoid flattening complex dialog content into one huge `aria-describedby` announcement.
 
-Keep Bits UI's generated props on the real elements, including event handlers, IDs, and ARIA relationships. Use native links inside `<nav>` for page navigation; a native `<details>`/`<summary>` disclosure can expose compact navigation without Escape or a focus trap. Preserve its keyboard behavior and marker. Give exclusive `details name` groups separate names when independently mounted.
+When replacing a Skeleton part with `element(attributes)`, spread the supplied attributes on the real element, including event handlers, IDs, and ARIA relationships. Use native links inside `<nav>` for page navigation; a native `<details>`/`<summary>` disclosure can expose compact navigation without Escape or a focus trap. Preserve its keyboard behavior and marker. Give exclusive `details name` groups separate names when independently mounted.
 
 | Need | Pattern and checks |
 | --- | --- |
-| Supplementary help | Use Bits UI `Tooltip` with a provider. Name the trigger independently; verify description, hover and focus exposure, hover persistence over content, Escape dismissal, and retained trigger focus. Use `Popover` or `Dialog` for interactive content. Keep essential instructions visible. See [overlays](../examples/Overlays.svelte). |
-| Action menu | Use Bits UI `DropdownMenu`. Check Enter/Space to open, arrows within the menu, activation, Escape, and return to the trigger. Do not apply menu roles to ordinary site navigation. See [menus](../examples/Menus.svelte). |
-| In-page peer panels | Use Bits UI `Tabs`. Name the tab list; check arrow, Home and End navigation, matching selected tab and panel, and Tab/Shift+Tab out of the list. With manual activation, verify Enter/Space selects the focused tab. See [disclosure and navigation](../examples/DisclosureNavigation.svelte). |
-| Choice or state | Use native select, radios, checkboxes, or a single native `button[aria-pressed]` when sufficient. For managed selection use the appropriate Bits UI `Select`, `Combobox`, `RadioGroup`, or `ToggleGroup`. Verify name, selected/pressed/checked state, navigation, and submitted values. See [choice inputs](../examples/ChoiceInputs.svelte) and [combobox](../examples/Combobox.svelte). |
+| Supplementary help | Use Skeleton `Tooltip` with a trigger named independently of the tooltip. Check keyboard and hover exposure, Escape dismissal, and retained trigger focus. Use the `interactive` prop to allow hovering over the tooltip itself, but keep focusable content in a `Popover` or `Dialog`. Keep essential instructions visible. See the [Tooltip recipe](skeleton-recipes.md#floating-help-tooltip). |
+| Action menu | Use Skeleton [`Menu`](https://www.skeleton.dev/docs/svelte/framework-components/menu.md). Check Enter/Space to open, arrows within the menu, command activation, Escape, and return to the trigger. For a context menu, also provide a visible keyboard- and touch-accessible path to the same commands. Do not apply menu roles to ordinary site navigation. |
+| In-page peer panels | Use Skeleton `Tabs`. Name the tab list; check arrow, Home and End navigation, matching selected tab and panel, and Tab/Shift+Tab out of the list. With manual activation, verify Enter/Space selects the focused tab. See the [Tabs recipe](skeleton-recipes.md#tabs-controlled-local-panels). |
+| Choice or state | Use native select, radios, checkboxes, or a single native `button[aria-pressed]` when sufficient. Use Skeleton `Combobox` for searchable selection or `SegmentedControl` for a small managed radio-style choice. Verify name, selected/pressed/checked state, navigation, and submitted values. See the [Combobox recipe](skeleton-recipes.md#combobox-searchable-local-selection). |
+| Date selection | Use a native date input if its browser presentation suffices; use Skeleton `DatePicker` for a managed calendar. Check the grid name, arrow navigation, and selection with multiple instances. For a popup, also check Escape and focus return. See the [DatePicker recipe](recipes.md#keep-date-picker-focus-with-its-own-calendar). |
 
-For the [Overlays example](../examples/Overlays.svelte) on Bits UI 2.24.0, verify that hover and keyboard focus reveal the tooltip, the trigger keeps the same accessible name when the tooltip opens, its `aria-describedby` references the rendered content's exact ID, and Escape dismisses the tooltip without moving focus. Preserve the generated association without adding a duplicate label; a role query alone cannot verify the description.
-
-**Historical browser observation (Bits UI 2.22):** Hovering the trigger in Overlays made `[data-tooltip-content]` visible and set the named trigger's `aria-describedby` to that element's exact ID, even though the DOM had no `[role="tooltip"]`.
+When the tooltip opens, confirm the trigger keeps its accessible name and its `aria-describedby` references the rendered `Tooltip.Content` ID. Preserve the generated association without adding a duplicate label; a role query alone cannot verify the description.
 
 See the [component catalog](components.md), [recipes](recipes.md), and [example mounting guide](../examples/README.md). Compare the result with [APG Modal Dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/), [Alert Dialog](https://www.w3.org/WAI/ARIA/apg/patterns/alertdialog/), and [Tooltip](https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/).
 
@@ -132,7 +131,7 @@ Sources: [WCAG Contrast Minimum](https://www.w3.org/WAI/WCAG22/Understanding/con
 
 ## Concrete verification checklist
 
-Perform these checks in the actual supported browsers after implementation; the tooltip hover observation above does not replace this checklist. This is a focused implementation checklist, not a complete WCAG audit or certification.
+Perform these checks in the actual supported browsers after implementation. This is a focused implementation checklist, not a complete WCAG audit or certification.
 
 1. **Keyboard only:** Follow the entire flow with Tab and Shift+Tab. Confirm visible, ordered focus, including behind sticky content, and native activation keys. Exercise menu, tab, and selection contracts above. After navigating tabs with arrows or Home/End, immediately Tab or Shift+Tab away and verify focus does not jump back.
 2. **Modal/tooltip/disclosure:** Exercise opening, Escape, close/cancel, focus restoration, background inertness, tooltip focus exposure, hover persistence, and accessible names. Try a removed trigger and long dialog content. Check dialog behavior independently of newer light-dismiss/invoker support. Test disclosure keyboard toggling with and without animation support and independent grouping across instances.

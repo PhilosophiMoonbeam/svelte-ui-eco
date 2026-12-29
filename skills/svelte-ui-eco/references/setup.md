@@ -2,8 +2,8 @@
 
 Start with the task and [visual brief](design.md). Reuse a working design system and components in an existing app. Use native HTML where it meets the interaction and form requirements.
 
-- **New product without a design system, with Tailwind acceptable:** add [Tailwind 4 and Skeleton core CSS](#global-css-and-dependency-scanning), then calibrate a theme for the brief. Add [Skeleton's styled Svelte package](skeleton.md#add-styled-skeleton-components) only if a managed widget fits. Do not install Bits UI by default.
-- **Bespoke markup or interaction:** use Bits UI when its headless behavior fits, then author the visuals in application CSS or Tailwind. [Skeleton core can supply tokens and utilities](styling.md#style-bits-ui-with-skeleton-core) without the styled Svelte package. Bits UI itself needs no Kit, Tailwind, Skeleton, icons, global provider, or stylesheet.
+- **New product without a design system, with Tailwind acceptable:** add [Tailwind 4 and Skeleton core CSS](#global-css-and-dependency-scanning), then calibrate a theme for the brief. Add [Skeleton's styled Svelte package](skeleton.md#add-styled-skeleton-components) only if a managed widget fits.
+- **Bespoke markup or interaction:** start with native elements and application CSS or Tailwind. [Skeleton core can supply tokens and utilities](styling.md) without the styled Svelte package.
 
 Choose standalone Svelte or SvelteKit based on application requirements, not component-library choice.
 
@@ -12,7 +12,6 @@ Choose standalone Svelte or SvelteKit based on application requirements, not com
 | Package or tool | Baseline |
 | --- | --- |
 | Svelte | `5.60.2` |
-| Bits UI (optional headless widgets) | `2.24.0` |
 | `@internationalized/date` (declare directly when imported) | `3.12.4` |
 | Bun | `1.4.5` |
 | Vite / `@sveltejs/vite-plugin-svelte` | `8.4.1` / `7.3.3` |
@@ -24,7 +23,7 @@ Choose standalone Svelte or SvelteKit based on application requirements, not com
 | `@skeletonlabs/skeleton-svelte` (optional styled components) | `5.0.7` |
 | `@lucide/svelte` (optional icons) | `1.88.0` |
 
-The [Bits UI 2.24.0 manifest](https://unpkg.com/bits-ui@2.24.0/package.json) declares peers `svelte@^5.33.0` and `@internationalized/date@^3.8.1`. The package manager may resolve the date peer automatically; explicitly declare `@internationalized/date` in any app or workspace package that imports date or time values/types. Do not depend on a hoisted peer.
+The [Skeleton core manifest](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/package.json) declares a Tailwind peer of `^4.0.0`. The [Skeleton Svelte manifest](https://unpkg.com/@skeletonlabs/skeleton-svelte@5.0.7/package.json) declares a Svelte peer of `^5.40.0` and supplies its own `@internationalized/date` dependency.
 
 The Kit instructions target **Kit 3.1+**; the exact baseline is [Kit 3.5.0](https://registry.npmjs.org/@sveltejs/kit/3.5.0) with Svelte `^5.57.1`, Vite `^8.0.12`, Svelte Vite plugin `^7.0.0`, and optional TypeScript `^6.0.0 || ^7.1.0`. Keep TypeScript `6.0.3`: stable TypeScript `7.0.2` satisfies neither Kit's range nor [svelte-check 4.7.9](https://registry.npmjs.org/svelte-check/4.7.9), which accepts TypeScript 5 or 6. This Kit boundary does not apply to standalone Svelte.
 
@@ -40,13 +39,7 @@ Inspect the app's manifest, lockfile, installed versions, scripts, Vite settings
 
 In a Bun workspace, `bun pm ls` inspects installed versions and `bun info @sveltejs/kit@3.5.0 peerDependencies` reads exact published metadata without updating dependencies. Compare that metadata with the consuming app's manifest and lockfile; do not force conflicting peers. If an install hook needs changes outside scope, report the prerequisite instead of proceeding or masking the failure.
 
-If the app needs Bits UI, install it in the consuming workspace:
-
-```sh
-bun add --exact bits-ui@2.24.0
-```
-
-When the workspace imports `@internationalized/date`, add it directly:
+Using DatePicker with `parseDate` and the `DateValue` type from `@skeletonlabs/skeleton-svelte` needs no separate date dependency. Only if your workspace imports values or types from `@internationalized/date` itself, as the [themed Calendar example](../examples/ThemedCalendar.svelte) does, add it directly:
 
 ```sh
 bun add --exact @internationalized/date@3.12.4
@@ -172,7 +165,7 @@ Use this component unchanged in either scaffold; it requires no extra package or
 </details>
 ```
 
-Tab to a summary and press Enter or Space. The browser toggles its content without JavaScript. Keep native disclosure when independent toggling is all you need; the managed options below replace this page component only when their behavior fits.
+Tab to a summary and press Enter or Space. The browser toggles its content without JavaScript. Keep native disclosure when independent toggling is all you need; replace this page component with the managed example below only when its behavior fits.
 
 ### Opt in to a Skeleton accordion
 
@@ -197,40 +190,7 @@ Set up [Tailwind and Skeleton core](#global-css-and-dependency-scanning), activa
 </Accordion>
 ```
 
-### Opt in to a headless Bits UI accordion
-
-Choose this path for application-authored markup and styling. Install only the component package; this example does not directly import the date peer:
-
-```sh
-bun add --exact bits-ui@2.24.0
-```
-
-Replace the native component with:
-
-```svelte
-<script>
-  import { Accordion } from 'bits-ui';
-</script>
-
-<h1>Shipping help</h1>
-
-<Accordion.Root type="single">
-  <Accordion.Item value="delivery">
-    <Accordion.Header>
-      <Accordion.Trigger>When will my order arrive?</Accordion.Trigger>
-    </Accordion.Header>
-    <Accordion.Content>Standard delivery takes three to five business days.</Accordion.Content>
-  </Accordion.Item>
-  <Accordion.Item value="tracking">
-    <Accordion.Header>
-      <Accordion.Trigger>Where can I track my order?</Accordion.Trigger>
-    </Accordion.Header>
-    <Accordion.Content>Use the tracking link in your shipping confirmation email.</Accordion.Content>
-  </Accordion.Item>
-</Accordion.Root>
-```
-
-For either managed accordion, Tab to the first trigger and press Enter or Space. Its content and expanded state should change together. Use Down Arrow to move focus to the second trigger, then open it; the first section should close. An unstyled appearance is expected for Bits UI until you add styles. See [Bits UI getting started](https://www.bits-ui.com/docs/getting-started/llms.txt) and the [example mounting guide](../examples/README.md).
+Tab to the first trigger and press Enter or Space. Its content and expanded state should change together. Use Down Arrow to move focus to the second trigger, then open it; the first section should close. Press Enter or Space again to close the second section. See the [example mounting guide](../examples/README.md).
 
 ## Lucide when icons are useful
 
@@ -328,7 +288,7 @@ Then use:
 @import '@skeletonlabs/skeleton/themes/cerberus';
 ```
 
-Core includes presets; the old `@skeletonlabs/skeleton/optional/presets` subpath is not exported by [5.0.7](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/package.json). Do not add a historical Skeleton Tailwind plugin. If using Skeleton Svelte widgets, add their [framework CSS import](skeleton.md#add-styled-skeleton-components) between core and the theme; it replaces the historical manual Skeleton `dist` scan. Neither Bits UI nor Skeleton CSS requires a manual dependency scan.
+Core includes presets. Neither `/optional/presets` nor `/styles/skeleton.css` is a [5.0.7 core export](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/package.json); use the [migration guide](skeleton-migration.md#remove-tailwind-3-assumptions) to retire historical imports and plugin configuration. If using Skeleton Svelte widgets, add `@import '@skeletonlabs/skeleton-svelte';` between core and the theme as shown in [Add styled Skeleton components](skeleton.md#add-styled-skeleton-components). This imports the component styles; do not add a manual Skeleton `dist` scan.
 
 Cerberus is a starting point, not the product's visual brief. [Calibrate the theme](styling.md#theme-registration-and-activation) against real content, states, and both color schemes before adopting it.
 
@@ -368,18 +328,19 @@ In standalone Vite, add `import './app.css';` to `src/main.js`. In Kit, add the 
 {@render children()}
 ```
 
-If using the Cerberus theme, set `data-theme="cerberus"` on the existing `<html>` in `index.html` (standalone Vite) or `src/app.html` (Kit), not only on `<body>`. Match the attribute to the imported theme. Preserve the rest of [Kit's template](https://svelte.dev/docs/kit/project-structure#Project-files-src), including placeholders, the body wrapper, `lang`, preload attributes, metadata, asset paths, and CSP. See [styling](styling.md) for light/dark mode, contrast and SSR.
+If using the Cerberus theme, set `data-theme="cerberus"` on the existing `<html>` in `index.html` (standalone Vite) or `src/app.html` (Kit). Match the attribute to the imported theme; when upgrading, [move the active preference and remove the stale body attribute](skeleton-migration.md#convert-v4-themes-and-utilities). Preserve the rest of [Kit's template](https://svelte.dev/docs/kit/project-structure#Project-files-src), including placeholders, the body wrapper, `lang`, preload attributes, metadata, asset paths, and CSP. See [styling](styling.md) for light/dark mode, contrast and SSR.
 
 ## Targeted diagnosis
 
 | Symptom | Inspect |
 | --- | --- |
-| Trigger renders but does not respond | Confirm client JS has started, the Bits parts share their required root, and any `child` snippet spreads its supplied props onto the interactive element. Check focus, disabled state, and bound state separately. |
-| Trigger works but looks plain | Bits UI is headless. Check the app stylesheet and class selectors; if using Tailwind, check Vite processing, complete literal class strings, and shared `@source` paths. |
+| Skeleton trigger renders but does not respond | Confirm client JS has started and the parts use the published anatomy. For example, place `Accordion.ItemTrigger` inside `Accordion.Item` under `<Accordion>`. A custom `element` snippet must spread the supplied attributes onto the actual button. Check focus and disabled state separately. |
+| A controlled Skeleton widget does not update | Check the installed prop and callback types. For Accordion, pass `value` as a `string[]` and update it in `onValueChange={(details) => (value = details.value)}`. |
+| Application Tailwind classes are missing | Check Vite processing, complete literal class strings, and shared `@source` paths. |
 | Utilities work but theme colors do not | Check Skeleton core/theme imports, the matching root `data-theme`, and computed `color-scheme`. |
 | A compatible Skeleton widget works but its internal styles are missing | Check the [framework CSS import](skeleton.md#add-styled-skeleton-components) and root stylesheet loading, not a manual Skeleton dependency scan. |
 | SSR and client disagree or controls never hydrate | Check the first render's open/selected values, IDs, browser-only APIs, and invalid HTML nesting. In Kit also check the template placeholders. Do not disable SSR to cover a mismatch. |
 | Package or prop error | Check the workspace lockfile, peer resolution, and installed public declarations. See [sources](sources.md). |
-| Kit reports obsolete config, aliases or missing `.svelte-kit/tsconfig.json` | Migrate the Kit configuration and imports above; this is not a Bits or CSS problem. |
+| Kit reports obsolete config, aliases or missing `.svelte-kit/tsconfig.json` | Migrate the Kit configuration and imports above. |
 
 For a Bun-managed setup, run its existing check and build scripts with `bun run --bun check` (if defined) and `bun run --bun build`; `--bun` also runs executables with Node shebangs under Bun. A successful build does not establish keyboard, focus, form, or hydration behavior. Use the [example mounting guide](../examples/README.md) to exercise the relevant controls and the [SvelteKit form recipe](sveltekit.md#native-form-actions-with-progressive-enhancement) for a native/enhanced submission comparison.

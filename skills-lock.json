@@ -1,5 +1,12 @@
 {
   "skills": {
+    "skeleton": {
+      "commit": "23e1cc2eafa9df609154774928a56beaa63bcc74",
+      "computedHash": "f559957548cb7fb2943f80851242e2ef7ee482f88b3b20635cf159c7e6578ee6",
+      "skillPath": "skills/ui-libraries/skeleton/SKILL.md",
+      "source": "claude-dev-suite/claude-dev-suite",
+      "sourceType": "github"
+    },
     "svelte": {
       "commit": "edab026b3d02faeb73cc59e5a0c299ec9bdddc91",
       "computedHash": "6b3ce1e2954c2cb61e2ec2f387ba022c60e11063bc5eb371a7994887d8f1ff74",
@@ -8,14 +15,14 @@
       "sourceType": "github"
     },
     "svelte-code-writer": {
-      "commit": "5c3ad9bac30f332e3e539d0a36a2c7822c44def2",
+      "commit": "0b1b4fca5d3000b15ca0c05ae6528b419f3f108b",
       "computedHash": "8eccb2e23091d482aeaca1c95db6c5aa34d055ac2d0c9797efbbecbe5a8e4fd0",
       "skillPath": "tools/skills/svelte-code-writer/SKILL.md",
       "source": "sveltejs/ai-tools",
       "sourceType": "github"
     },
     "svelte-core-bestpractices": {
-      "commit": "5c3ad9bac30f332e3e539d0a36a2c7822c44def2",
+      "commit": "0b1b4fca5d3000b15ca0c05ae6528b419f3f108b",
       "computedHash": "32070b91f54f92dba3f6e1739d82bf944c14e7a4a75cfe609a59bf1117c34338",
       "skillPath": "tools/skills/svelte-core-bestpractices/SKILL.md",
       "source": "sveltejs/ai-tools",

@@ -5,3 +5,22 @@
 # Local agent skills are development tools, not distributed project skills.
 /.agents/skills/
 /node_modules/
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+.beads/interactions.jsonl
+
+# Regenerable Trail and legacy graft caches.
+**/graft/
+/.trail/cache/
+
+# Beads runtime gate locks
+*.gate.lock*
+.ui-harness/
+.local-dev/
+scratch/
+/shortscratch/
+/prototypes/

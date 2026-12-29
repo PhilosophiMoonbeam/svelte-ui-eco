@@ -1,39 +1,12 @@
-# Style native controls, Skeleton, and Bits UI
+# Style native controls and Skeleton widgets
 
-Start from the [visual brief](design.md) and keep an existing design system that works. For a new product with no system and Tailwind acceptable, use Skeleton core as a theme and utility foundation; add [Skeleton's styled widgets](skeleton.md) only where they fit. For bespoke Bits UI markup, author the visuals with application CSS, Tailwind, or the optional Skeleton core hybrid below. A component library does not choose the look.
+Start from the [visual brief](design.md) and keep an existing design system that works. For a new product without one, if Tailwind fits, use Skeleton core for themes and utilities, then add [Skeleton Svelte widgets](skeleton.md) where the interaction warrants them. A component library does not choose the look.
 
 ## Target rendered parts and states
 
-Pass `class` or `style` to a Bits part that renders an element. Use that part's documented data attributes for state styling; the attribute names and values are component-specific. This plain CSS styles the trigger from the setup example, with no additional dependency:
+Pass classes to parts that render elements, not context-only roots. Match the part's actual state attributes: for example, `data-selected:font-semibold` on `Tabs.Trigger` or `data-[highlighted]:preset-tonal-primary` on `Combobox.Item`. Keep keyboard focus visible and distinct from selection. If replacing markup with `element(attributes)`, spread the generated attributes on the real semantic element; do not overwrite its handlers, IDs, roles, or state.
 
-```css
-[data-accordion-trigger] {
-  padding: 0.5rem 0.75rem;
-}
-
-[data-accordion-trigger][data-state='open'] {
-  font-weight: 700;
-}
-
-[data-accordion-trigger]:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-```
-
-Put such selectors in global application CSS, or use a delegated `child` snippet to attach scoped CSS to markup you render. Spread the supplied props onto that element and do not overwrite handlers, IDs, roles, or state attributes. With floating content, preserve the library's positioning wrapper and put appearance or animation on the inner element.
-
-An overlay may render through a portal outside the local DOM subtree. Theme tokens set on `<html>` still inherit through `body`; tokens and selectors scoped only to an app shell do not. If a local theme is intentional, use a portal target inside that theme where the primitive supports it, and check that the new target does not clip or cover the overlay. Give dialog layers explicit placement, a legible surface, usable viewport bounds, and a sensible stacking order. Do not use styling in place of focus, dismissal, or model state. See [Bits styling](https://www.bits-ui.com/docs/styling/llms.txt), [child snippets](https://www.bits-ui.com/docs/child-snippet/llms.txt), and [accessibility](accessibility.md).
-
-## Style Bits UI with Skeleton core
-
-[Skeleton's official Bits UI integration](https://www.skeleton.dev/docs/svelte/integrations/bits-ui) demonstrates the supported composition: import the headless `Calendar` from `bits-ui` and pass Tailwind and Skeleton classes to its rendered parts. Bits owns keyboard navigation, focus, selection mechanics, and generated ARIA/state attributes; the app owns the date value and its rules, layout, and paint. Skeleton core supplies CSS only. Do not wrap a Bits calendar in a Skeleton DatePicker root or install the Skeleton Svelte package just to style it.
-
-Follow the [Tailwind and core setup](setup.md#global-css-and-dependency-scanning): load `tailwindcss`, `@skeletonlabs/skeleton`, and your chosen theme in that order, then activate the imported theme. In the consuming workspace install `bun add --exact bits-ui@2.24.0 @internationalized/date@3.12.4` for the [ThemedCalendar example](../examples/ThemedCalendar.svelte), which imports its own date values. No `@skeletonlabs/skeleton-svelte` stylesheet or package is needed for this example. If the app already uses styled Skeleton widgets elsewhere, keep their stylesheet and separate component roots.
-
-Apply classes to rendered parts: for example, `card bg-surface-50-950 text-surface-950-50` on `Calendar.Root` and `btn-icon preset-filled-primary-500` on `Calendar.PrevButton`. Use the actual `Calendar.Day` attributes, such as `data-selected:preset-filled-primary-500` and `data-unavailable:line-through`, to style state without reimplementing it. Map the role first: a neutral reading surface, a paired selected fill and foreground, and a distinct visible keyboard focus indicator. Check selected, unavailable, and focused states together against their actual backing surface in both color schemes. `data-theme` selects the token set; the element's computed `color-scheme` selects the sides of a pairing. If this widget is later placed in a portal, inspect both at its rendered destination rather than its Svelte parent.
-
-The official example was written for Skeleton v3; take the class-and-state technique, not its scaffold, `$lib` import, utility names, or date initialization as a version contract. The local example follows the [pinned baseline](setup.md#version-contract); use [Bits Calendar's public part contracts](https://www.bits-ui.com/docs/components/calendar) and installed declarations when adapting it. For SSR, keep the initial visible date stable across server and client; do not derive it independently from each machine's time zone.
+Keep generated floating positioning on the positioner and style or animate the inner content. Give dialog layers usable viewport bounds, a legible surface, and a sensible stacking order. A default Skeleton `Portal` places content under `body` in the browser, so theme and scheme on `<html>` still apply, but shell-only selectors and inherited overrides do not. See [Skeleton composition](skeleton.md#composition-contracts) and [focus and motion checks](accessibility.md#contrast-motion-and-scale).
 
 ## Theme registration and activation
 
@@ -47,7 +20,7 @@ Skeleton core setup in the global stylesheet (`src/app.css`):
 @import '@skeletonlabs/skeleton/themes/cerberus';
 ```
 
-Use `@plugin '@tailwindcss/forms';` only when using Skeleton's documented styled native form utilities and after installing `@tailwindcss/forms@0.5.11`. Keep all imports before plugins, `@source`, variants, and style rules. Presets come from core. Neither Bits UI nor Skeleton core needs a manual dependency scan. Load the stylesheet in the standalone entry point or Kit root layout and set `data-theme="cerberus"` on the existing `<html>`; see [setup](setup.md).
+When using Skeleton Svelte widgets, import `@skeletonlabs/skeleton-svelte` after core and before the chosen theme. The framework stylesheet supplies widget styles; it is not a dependency scan. Use `@plugin '@tailwindcss/forms';` only when using Skeleton's documented styled native form utilities and after installing `@tailwindcss/forms@0.5.11`. Keep all imports before plugins, `@source`, variants, and style rules. Presets come from core. Load the stylesheet in the standalone entry point or Kit root layout and set `data-theme="cerberus"` on the existing `<html>`; see [setup](setup.md#global-css-and-dependency-scanning).
 
 For a custom theme:
 
@@ -57,12 +30,14 @@ For a custom theme:
 4. Save the exported stylesheet, for example `src/acme.css`. Add `@import './acme.css';` after Skeleton core (and after the framework CSS if using Skeleton Svelte widgets) but before directives or style rules. Keep Cerberus or any other built-in theme import only if it is also used. Set `data-theme="acme"` on `<html>` to match the exported selector, not necessarily the file name. Inspect current tokens, font loading, and both modes.
 5. If switching at runtime, change `document.documentElement.dataset.theme` in browser-only code to one of your imported theme names. Ensure the initial server theme and any theme-dependent rendered text agree.
 
+Color tokens hold complete CSS colors, for example `oklch(0.57 0.21 258.29)`, `rgb(14 190 255)`, or `#0ebeff`. Use `background-color: var(--color-primary-500)`. When converting an older theme, replace bare RGB channel triples such as `14 190 255` and remove wrappers such as `rgb(var(--color-primary-500))` once the token holds a complete color. Replace a single `--on-primary` with foreground assignments for the shades you actually use, following the complete ramp in the reference theme.
+
 Core v5 tokens include (double hyphens inside typography names are significant):
 
 | Purpose | Properties |
 | --- | --- |
 | Palette | `--color-{primary,secondary,tertiary,success,warning,error,surface}-{50,100,200,300,400,500,600,700,800,900,950}` |
-| Foreground for each shade | `--color-primary-contrast-500` and equivalent palettes/shades; `--color-primary-contrast-light` and `--color-primary-contrast-dark` are theme-authored foreground choices |
+| Foreground for each shade | `--color-primary-contrast-500` and equivalent palettes/shades; `--color-primary-contrast-light` and `--color-primary-contrast-dark` are light and dark foreground candidates, not color schemes |
 | Independent brand emphasis | `--color-brand-light`, `--color-brand-dark`, `--color-brand-contrast-light`, `--color-brand-contrast-dark` |
 | Root background | `--color-root-bg-light`, `--color-root-bg-dark` |
 | Typography | `--typo-base--font-family`, `--typo-base--color-light`, `--typo-base--color-dark`; corresponding `--typo-heading--*` and `--typo-anchor--*` properties |
@@ -94,7 +69,7 @@ Use semantic palettes instead of hardcoded colors: `surface` for neutral contain
 
 A single shade does **not** automatically invert in dark mode. Pairings use `{property}-{color}-{lightShade}-{darkShade}`; for example `bg-surface-100-900` selects 100 in a light color scheme and 900 in a dark color scheme. Supported pairs are `50-950`, `100-900`, `200-800`, `300-700`, `400-600`, and their reverses. Pairing values use CSS `light-dark()`, so check the computed `color-scheme`, not just the presence of a `.dark` class.
 
-Match a filled background with its contrast token, such as `bg-primary-500 text-primary-contrast-500`, or `bg-secondary-200-800 text-secondary-contrast-200-800`. These are theme-supplied values, not a runtime contrast calculator. Recheck contrast after theme edits, opacity, gradients, or translucent backgrounds.
+Match a filled background with its contrast token, such as `bg-primary-500 text-primary-contrast-500` or `bg-secondary-200-800 text-secondary-contrast-200-800`. Each shade independently chooses its foreground. For example, Cerberus assigns the dark foreground to primary 400 and the light foreground to primary 500, regardless of mode. By contrast, the `light` and `dark` suffixes on **brand** background and contrast tokens refer to the active color scheme: each mode has its own background/foreground pair. These are theme-supplied choices, not a runtime contrast calculator. Recheck contrast after theme edits, opacity, gradients, or translucent backgrounds.
 
 The preset styles have **different rules** in [5.0.7's actual CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/utilities/presets.css):
 
@@ -220,18 +195,20 @@ Sources: [Tailwind theme namespaces](https://tailwindcss.com/docs/theme), [custo
 | Native markup | V5 utility classes | Preserve behavior |
 | --- | --- | --- |
 | `<button>` / navigation `<a>` | `btn`, `btn-{size}`, `btn-icon`, `btn-icon-{size}`; add a preset | Use a button for an action, anchor with `href` for navigation. Set button `type`; use native `disabled`. Name icon-only buttons. |
-| `<label>` + controls | `label`, `label-text`, `input`, `textarea`, `select`, `checkbox`, `radio`; `field-{size}` | Enable the forms plugin. Preserve type, label association, `name`, required state, and native keyboard behavior. |
+| `<label>` + controls | `label`, `label-text`, `input`, `textarea`, `select`, `checkbox`, `radio` | Enable the forms plugin for Skeleton's styled fields. Preserve type, label association, `name`, required state, and native keyboard behavior. |
 | `<fieldset>` / `<legend>` | `fieldset`, `legend` | Group related controls semantically; a visual field group is not a replacement. |
 | `<meter>` | `meter` | Represent a bounded scalar measurement, not task progress. Supply an accessible label, correct bounds/value, and useful textual value. |
 | Adjacent field controls | `field-group`, with explicit grid columns | Keep each input/select/button named; visual prefixes do not necessarily label a field. |
-| `<article>` / `<section>` / container | `card`; add a preset and padding | `card` adds hover treatment automatically on actual anchors/buttons, not ordinary containers. Use real links/buttons; avoid nested interactive elements inside a card link. |
-| `<table>` in a wrapper | `table-wrap`, `table` | Use caption, header cells and scope. Actions belong in cells, not row click handlers. |
+| `<article>` / `<section>` / container | `card`; add a preset and explicit spacing | Use semantic `<header>` and `<footer>` where needed. Hover applies automatically to actual anchors/buttons, not ordinary containers; avoid nested interactive elements inside a card link. |
+| `<table>` in a wrapper | `table-wrap`, `table`, optional `table-zebra` on the table | Keep the scroll wrapper outside the table. Use caption, `<thead>`, `<tbody>`, optional `<tfoot>` for summaries, and scoped header cells. Put actions and selection controls in cells. |
+| Status or count | `badge`, `badge-icon`, `badge-dot`; add a preset or explicit color | Use a text badge for status, a compact count or icon badge with a text equivalent, and a decorative dot next to visible status text. `badge-dot` hides its contents; do not put the status label inside it. |
+| Compact tag, filter or action | `chip`, `chip-icon`; add a preset | Use a button for an action (name icon-only controls) or an anchor for navigation. Use a badge for passive status; neither class adds interaction or selection state. |
 | Native `<dialog>` | `dialog`, optional `dialog-fullscreen`, `animate-dialog`; add paint | CSS does not create modality; use `showModal()` and the interaction contract below. |
 | `<details>` / `<summary>` | `disclosure`, inner `disclosure-content`; optional `disclosure-group` wrapper | Preserve native toggling, marker, accessible summary, and document flow. |
 
-Element sizes `xs`, `sm`, `base`, `lg`, `xl`, `2xl` through `9xl` expose `--spacing-elem-*` and spacing utilities such as `size-elem-xl`, `w-elem-lg`, and `h-elem-sm`. Control variants remain separate: coordinate `field-xl` with `btn-xl`; there is no group-size variant. Direct SVG children of supported controls auto-size, not every arbitrary nested icon format. Neither size names nor density tokens certify minimum hit targets.
+Element sizes `xs`, `sm`, `base`, `lg`, `xl`, `2xl` through `9xl` expose `--spacing-elem-*` and spacing utilities such as `size-elem-xl`, `w-elem-lg`, and `h-elem-sm`. `field-{size}` sizes the `input`, `select`, and `textarea` utilities, not `checkbox` or `radio`, which use `--spacing(5)` dimensions. Coordinate `field-xl` with `btn-xl`; there is no group-size variant. Direct SVG children of supported controls auto-size, not arbitrary nested icons. Neither size names nor density tokens certify minimum hit targets. There is no `toggle` utility: keep a native checkbox for a form choice or use the managed [Switch](skeleton.md) when that interaction fits.
 
-`field-group` is a grid with small gaps and joined logical corner radii. Set one track per child; use `minmax(0,1fr)` for a shrinking input. Migrate legacy group wrappers to `field-group`, prefix cells to semantic `label`/appropriate `span` with `label label-text`, and use ordinary `input`, `select`, and `btn` children. Independently name currency selects and icon-only actions.
+`field-group` is a grid with small gaps and joined logical corner radii. Set one track per child; use `minmax(0,1fr)` for a shrinking input. Associate a real `<label>` with the field. If a prefix is only a unit or URL fragment, use a `<span>` for it and name the field separately. Independently name currency selects and icon-only actions. See [Field Group migration](skeleton-migration.md#exercise-a-converted-field-group) for historical class names.
 
 Standalone grouped field; compose into a real form when submission is needed:
 
@@ -278,11 +255,11 @@ Standalone local example content; no network dependency. Svelte supplies an inst
 
 Each instance owns its heading ID, label association, and real fragment target; callers do not need to allocate IDs. Do not replace `$props.id()` with random values or a shared module counter. See [accessibility.md](accessibility.md) for a local-only form recipe and interaction checks.
 
-Sources: [Buttons](https://www.skeleton.dev/docs/svelte/tailwind-components/buttons), [Forms](https://www.skeleton.dev/docs/svelte/tailwind-components/forms), [Cards](https://www.skeleton.dev/docs/svelte/tailwind-components/cards), [Tables](https://www.skeleton.dev/docs/svelte/tailwind-components/tables), [Svelte hydration-safe instance IDs](https://svelte.dev/docs/svelte/$props#%24props.id()).
+Sources: [Buttons](https://www.skeleton.dev/docs/svelte/tailwind-components/buttons), [Forms](https://www.skeleton.dev/docs/svelte/tailwind-components/forms), [5.0.7 checkbox and radio CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/utilities/form-radios-checks.css), [Cards](https://www.skeleton.dev/docs/svelte/tailwind-components/cards), [Tables](https://www.skeleton.dev/docs/svelte/tailwind-components/tables), [5.0.7 badges](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/utilities/badges.css), [5.0.7 chips](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/utilities/chips.css), [Svelte hydration-safe instance IDs](https://svelte.dev/docs/svelte/$props#%24props.id()).
 
 ### Native dialogs, disclosures, and decorative geometry
 
-`dialog` CSS exposes `--dialog-top`, `--dialog-left`, `--dialog-translate`, `--dialog-width`, `--dialog-height`, `--dialog-max-width`, `--dialog-radius`, and `--dialog-backdrop`. On native `<dialog>`, `showModal()` supplies top-layer modality and background inertness; `show()` is nonmodal. Close with `close()` or a `method="dialog"` form. Provide a name, deliberate initial focus, explicit close/cancel, Escape behavior, and focus restoration. Newer `closedby="any"` and `command`/`commandfor` invokers have separate browser support. Use Bits Dialog for an application-composed modal when native behavior does not meet the requirement; do not attach native dialog methods to its content. See [accessibility](accessibility.md).
+`dialog` CSS exposes `--dialog-top`, `--dialog-left`, `--dialog-translate`, `--dialog-width`, `--dialog-height`, `--dialog-max-width`, `--dialog-radius`, and `--dialog-backdrop`. On native `<dialog>`, `showModal()` supplies top-layer modality and background inertness; `show()` is nonmodal. Close with `close()` or a `method="dialog"` form. Provide a name, deliberate initial focus, explicit close/cancel, Escape behavior, and focus restoration. Newer `closedby="any"` and `command`/`commandfor` invokers have separate browser support. Use Skeleton `Dialog` for a managed modal when native behavior does not meet the requirement; do not attach native dialog methods to its content. See [accessibility](accessibility.md#managed-interactions-and-native-alternatives).
 
 For native disclosure styling, use `details.disclosure > summary` followed by a `div.disclosure-content`. A shared `name` enables exclusive native grouping where supported; keep group names unique across unrelated component instances. Its intrinsic-size animation uses `::details-content` and `interpolate-size: allow-keywords`; unsupported browsers retain instant native toggling. `animate-dialog` uses `--anim-duration`, discrete display/overlay transitions, and `@starting-style`. These animations still need an application reduced-motion policy.
 
@@ -306,13 +283,19 @@ Alternatively, choose the attribute strategy instead:
 @custom-variant dark (&:where([data-mode=dark], [data-mode=dark] *));
 ```
 
-Then set `data-mode="dark"` on `<html>`. Choose **one** strategy; changing `data-mode` does nothing to a `.dark`-configured variant. `data-theme` chooses a theme, not light or dark mode. Tailwind's `scheme-light` and `scheme-dark` locally force `color-scheme` and thus `light-dark()` colors and native control appearance; they do not change which `dark:` selectors match. For theme-scoped rules use ordinary `[data-theme='name']` selectors, optionally with `@variant dark` inside.
+Then set `data-mode="dark"` on `<html>`. Choose **one** strategy; changing `data-mode` does nothing to a `.dark`-configured variant. `data-theme` chooses a palette and other theme tokens, not a mode. For theme-scoped rules use ordinary `[data-theme='name']` selectors; `@variant dark` inside them still follows the configured media or selector strategy.
 
 CSS media mode determines the first paint without JavaScript. For a persisted explicit choice in an SSR app, validate a request cookie against the supported themes and modes. Emit the matching root attributes from the server and supply the same initial choice to the component tree. Configure cache behavior so cookie-specific HTML is not shared across users. The server cannot read `localStorage` or `matchMedia`; reading storage only in `onMount` is safe but can flash the default mode.
 
 If the preference is client-only and flashes are unacceptable, a small pre-paint head script may apply the validated value to `<html>` using the matching CSS strategy. Respect CSP and handle unavailable storage. Do not use it to replace Svelte-owned markup or derive a different initial label/icon on the browser. Keep the first server and client component renders identical, then update controls after mount if needed. CSS-only color changes do not justify suppressing hydration warnings.
 
 Sources: [pinned root/body CSS](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/base/globals.css), [Mode](https://www.skeleton.dev/docs/svelte/guides/mode), [Tailwind color scheme](https://tailwindcss.com/docs/color-scheme), [Tailwind initial-paint guidance](https://tailwindcss.com/docs/dark-mode), [Svelte lifecycle hooks](https://svelte.dev/docs/svelte/lifecycle-hooks).
+
+### Local theme and scheme previews
+
+Use `scheme-light` or `scheme-dark` to force a local computed `color-scheme`; omit both to inherit the host scheme. This changes `light-dark()` colors and native control appearance, not Tailwind `dark:` matching. A preview can therefore show dark paired colors while a `dark:` utility still follows the light host, or vice versa. Use paired colors or explicit local selectors for styles that must track the preview; apply foreground and background to the preview surface rather than relying on the body's inherited text color.
+
+[ThemePreview](../examples/ThemePreview.svelte) uses globally imported Cerberus and Nouveau stylesheets. **Theme** and **Color mode** affect only the preview, including the **Preview details** popover. Supply a bound element in that section as `Portal`'s `target` after mount; an undefined target defaults to `body` in the browser. The [5.0.7 portal](https://unpkg.com/@skeletonlabs/skeleton-svelte@5.0.7/dist/components/portal/anatomy/root.svelte) retains Svelte context but CSS follows the rendered DOM. Check clipping, stacking, dismissal and focus return. With two previews mounted, each overlay should follow its own controls without changing `<html>`.
 
 ## Browser support is cumulative
 

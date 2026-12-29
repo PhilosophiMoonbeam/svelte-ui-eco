@@ -1,12 +1,12 @@
 # Lucide patterns: typed consumers and advanced SVG
 
-These patterns extend the [Lucide guide](lucide.md) for optional `@lucide/svelte` 1.88.0 on Svelte 5.60.2. Use only what the application needs; no shared icon wrapper or registry is required. Copy each named fence into a file with that name. The examples use native controls and local CSS, without Tailwind, Skeleton, or Bits UI; only the Lab example adds another package.
+These patterns extend the [Lucide guide](lucide.md) for optional `@lucide/svelte` 1.88.0 on Svelte 5.60.2. Use only what the application needs; no shared icon wrapper or registry is required. Copy each named fence into a file with that name. The examples use native controls and local CSS, without Tailwind or Skeleton; only the Lab example adds another package.
 
 ## Reactive consumer
 
 Use `LucideIcon` for a component value and `Pick<LucideProps, 'size' | 'color' | 'strokeWidth' | 'nonScalingStroke'>` for a narrow set of reactive presentation props. Read them through `$props()` and render the dynamic component directly. Validate incoming string keys with `Object.hasOwn` against a finite static map before selecting a component. Keep raw keys serializable; never return component functions from a serialized load response.
 
-A single independent toggle can use a native button with a stable name (“Favorite”) and `aria-pressed`. Keep the button mounted when an icon changes or is missing, so the control retains focus, label, and state. For managed toolbar choices such as text alignment, use Bits UI [`ToggleGroup`](https://www.bits-ui.com/docs/components/toggle-group/llms.txt); preserve its item props and put the name on the item, not the SVG.
+A single independent toggle can use a native button with a stable name (“Favorite”) and `aria-pressed`. Keep the button mounted when an icon changes or is missing, so the control retains focus, label, and state. Use labelled native radios for a mutually exclusive choice such as text alignment, and separate pressed buttons for independent settings. Put each name on the control, not the SVG.
 
 Save these two files together and mount `ReactiveIconDemo.svelte`. Native styling avoids SVG auto-sizing rules, so the size prop is visible in the rendered dimensions.
 

@@ -1,13 +1,13 @@
 # Historical Skeleton and Lucide verification
 
-This is the pre-cutover record, not current verification. None of these checks were rerun for this reference. The fixtures used Skeleton, native controls, and SvelteKit; they did not test Bits UI, the current example bundle, or standalone Svelte. Use [sources](sources.md) for the current baseline and [Skeleton UI](skeleton.md) for optional Skeleton guidance. This page preserves the observations locally; links to exact packages and upstream releases identify evidence, but are not required to read the record offline.
+This record describes historical Skeleton and Lucide fixtures, not current verification. None of these checks were rerun for this reference. The fixtures used Skeleton, native controls, and SvelteKit; they did not test the current example bundle or standalone Svelte. Use [sources](sources.md) for the current baseline and [Skeleton UI](skeleton.md) for optional Skeleton guidance. This page preserves the observations locally; links to exact packages and upstream releases identify evidence, but are not required to read the record offline.
 
 - [Exact fixture baselines](#exact-fixture-baselines)
 - [Published package and release findings](#published-package-and-release-findings)
 - [Source-backed research corrections](#source-backed-research-corrections)
 - [Recorded Bun, build, and browser results](#recorded-bun-build-and-browser-results)
 
-The immutable record is [`45028e7:skills/skeleton-svelte/references/sources.md`][original], with the newer direct pins in [the matching setup reference][original-setup]. History: [`82d9859`][v5] recorded the original v5 pass; [`8f81ee2`][kit] added the Kit-only scope change and supplemental pass; [`6b844fd`][icons] added the Lucide passes; [`00646ca`][bun] recorded the first Bun fixture; [`a8843ec`][refresh] refreshed the baseline to Skeleton 5.0.6. The Bits UI cutover was [`ce9d897`][cutover]. Earlier Skeleton v3 runs were not treated as v5 evidence.
+The immutable record is [`45028e7:skills/skeleton-svelte/references/sources.md`][original], with the newer direct pins in [the matching setup reference][original-setup]. History: [`82d9859`][v5] recorded the original v5 pass; [`8f81ee2`][kit] added the Kit-only scope change and supplemental pass; [`6b844fd`][icons] added the Lucide passes; [`00646ca`][bun] recorded the first Bun fixture; [`a8843ec`][refresh] refreshed the baseline to Skeleton 5.0.6. Earlier Skeleton v3 runs were not treated as v5 evidence.
 
 ## Exact fixture baselines
 
@@ -24,7 +24,7 @@ The immutable record is [`45028e7:skills/skeleton-svelte/references/sources.md`]
 | Optional `@lucide/svelte` / `@lucide/lab` | Not part of the original or supplemental October fixture; `1.61.0` alone in the first icon pass; `1.61.0` / `0.7.0` in the expanded icon and Bun passes | `1.77.0` / `0.17.0` |
 | Scaffold in the Bun passes | `sv@1.7.0` | `sv@1.7.0` |
 
-The pre-cutover skill switched to Kit `>=3.1.0` exclusively at metadata version 3.0 and retained the floor at version 3.2; Kit `3.4.0` was the later exact pin, not a new minimum. This was the old skill's scope, not an upstream Skeleton requirement. In both baselines the core Tailwind peer was `^4.0.0`, the components' Svelte peer was `^5.40.0`, and the optional Lucide Svelte package had peer `^5`. Kit declared peers Svelte `^5.57.1`, Vite `^8.0.12`, Svelte Vite plugin `^7.0.0`, and optional TypeScript `^6.0.0`. Plugin `7.3.1` required Svelte `^5.46.4` and Vite 8; checker `4.7.8` accepted TypeScript `^5.0.0 || ^6.0.0`, not TypeScript 7. Kit's published Node engine was `>=22.17`; for the pinned plugin's `^20.19 || ^22.12 || >=24`, the maintained Node intersection noted in the record was 22.17+ within 22.x or 24+. Those are published Node contracts, not a requirement to add Node to the Bun workflow, and none of the peer ranges were exhaustively tested.
+The original skill switched to Kit `>=3.1.0` exclusively at metadata version 3.0 and retained the floor at version 3.2; Kit `3.4.0` was the later exact pin, not a new minimum. This was the old skill's scope, not an upstream Skeleton requirement. In both baselines the core Tailwind peer was `^4.0.0`, the components' Svelte peer was `^5.40.0`, and the optional Lucide Svelte package had peer `^5`. Kit declared peers Svelte `^5.57.1`, Vite `^8.0.12`, Svelte Vite plugin `^7.0.0`, and optional TypeScript `^6.0.0`. Plugin `7.3.1` required Svelte `^5.46.4` and Vite 8; checker `4.7.8` accepted TypeScript `^5.0.0 || ^6.0.0`, not TypeScript 7. Kit's published Node engine was `>=22.17`; for the pinned plugin's `^20.19 || ^22.12 || >=24`, the maintained Node intersection noted in the record was 22.17+ within 22.x or 24+. Those are published Node contracts, not a requirement to add Node to the Bun workflow, and none of the peer ranges were exhaustively tested.
 
 ## Published package and release findings
 
@@ -40,7 +40,7 @@ These findings describe exact artifacts and release notes, not browser results. 
 
 ## Source-backed research corrections
 
-These are the corrections in the [pre-cutover source review][original-corrections], not claims taken on faith from secondary research. Search, Context7 and rolling pages served as discovery; the exact exports, declarations, implementation and generated CSS resolved disputed details.
+These are the corrections in the [original source review][original-corrections], not claims taken on faith from secondary research. Search, Context7 and rolling pages served as discovery; the exact exports, declarations, implementation and generated CSS resolved disputed details.
 
 - **Skeleton anatomy and state:** Accordion used `value: string[]`, `onValueChange` and `e.value`, not `open`, `onOpenChange` or `e.change`. The runtime exports were `Steps` and `QrCode`, not `Stepper` and `QRCode`. Switch was callable as `<Switch>`, not `<Switch.Root>` (see [5.0.1 anatomy](https://unpkg.com/@skeletonlabs/skeleton-svelte@5.0.1/dist/components/switch/modules/anatomy.d.ts)). Required provider IDs and element-snippet attribute forwarding mattered. `createToaster` created a store, not an enforced singleton: the checked composition used instance ownership and one renderer per store; shared layout context did not justify mutable per-user state in an SSR singleton.
 - **Motion, styling and accessibility:** Reusable disclosures needed instance-safe IDs. Svelte's pinned motion implementation and Kit's client router were checked separately from the effect: skipped route decoration did not mean failed navigation. The source landmarks were `svelte/src/motion/spring.js`, `svelte/src/motion/tweened.js`, and `@sveltejs/kit/src/runtime/client/client.js` within the exact packages. Theme tokens, OKLCH and framework defaults did not prove contrast or keyboard access. Example presets and corner tokens were not automatically shipped utilities or global geometry; documentation navigation counts and preview/beta labels were not runtime export contracts. Editorial trend, universal timing, and browser-support claims were not retained as tested facts.
@@ -126,4 +126,3 @@ Chrome **158.0.8127.36** rendered theme tokens, Skeleton and Tailwind styles, ca
 [icons]: https://github.com/PhilosophiMoonbeam/svelte-ui-eco/commit/6b844fd470bde67f417e930511e69a9412988e55
 [bun]: https://github.com/PhilosophiMoonbeam/svelte-ui-eco/commit/00646ca716da3f2770add25570b60c2787c50fe9
 [refresh]: https://github.com/PhilosophiMoonbeam/svelte-ui-eco/commit/a8843ec9b8a5ab4775312426540247f3566964cd
-[cutover]: https://github.com/PhilosophiMoonbeam/svelte-ui-eco/commit/ce9d897a13de2d23964c77b8d10495f95e805e1f

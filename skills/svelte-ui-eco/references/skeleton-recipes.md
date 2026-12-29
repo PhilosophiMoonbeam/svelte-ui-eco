@@ -1,8 +1,10 @@
 # Optional Skeleton 5 recipes
 
-Use these recipes when [Skeleton is the right fit](skeleton.md#choose-a-foundation-and-widget-owner), whether adopting its styled components in a new product or maintaining an existing one. Use native HTML when sufficient; adopt a headless primitive when you need to own its design or when its behavior fits better.
+Use these eight complete Svelte components when the [decision guide](components.md) points to managed interaction. For other widgets or exact exports, see the [Skeleton 5.0.7 runtime inventory](skeleton.md#runtime-inventory).
 
-**Setup:** The eight standalone TypeScript components target Svelte **5.60.2**, Tailwind **4.3.5**, and `@skeletonlabs/skeleton` / `@skeletonlabs/skeleton-svelte` **5.0.7** (inherited Zag **1.49.0**). Use the [Skeleton installation and CSS order](skeleton.md#add-styled-skeleton-components) and [activate the imported theme](setup.md#load-the-stylesheet-and-activate-an-optional-theme); put the theme on `<html>` so the default body portals inherit it. The form, Combobox, and Pagination examples use Skeleton native form styles: `bun add --dev --exact @tailwindcss/forms@0.5.11`, then add `@plugin '@tailwindcss/forms';` after the global CSS imports. No icons or Bits UI imports are needed. Save a fence as its stated filename inside the app's Tailwind scan and import and render it in a Svelte page or route. The demos use local state, reset on recreation, and make no server mutations.
+**Setup:** The recipes target Svelte **5.60.2**, Tailwind **4.3.5**, and `@skeletonlabs/skeleton` / `@skeletonlabs/skeleton-svelte` **5.0.7**. Follow the [installation and CSS order](skeleton.md#add-styled-skeleton-components) and [activate the imported theme](setup.md#load-the-stylesheet-and-activate-an-optional-theme) on `<html>` so default body portals inherit it. The form, Combobox, and Pagination recipes use Skeleton's styled native form controls: `bun add --dev --exact @tailwindcss/forms@0.5.11`, then add `@plugin '@tailwindcss/forms';` after the global CSS imports.
+
+**Mount:** Copy a code block into the file named above it and follow the [mounting guide](../examples/README.md#install-and-mount). The recipes use local state, reset when remounted, and make no server mutations. For composed workflows, use the [standalone example index](../examples/README.md); for ownership decisions, see [Architecture](architecture.md).
 
 - [Tabs](#tabs-controlled-local-panels) · [Accordion](#accordion-collapsible-faq) · [Switch](#switch-and-native-inputs-one-state-model-two-apis)
 - [Tooltip](#floating-help-tooltip) · [Dialog/drawer](#dialog-strategy-dialog-including-drawer-styling) · [Toast](#toast-strategy-create-a-store-and-mount-a-renderer)
@@ -10,11 +12,11 @@ Use these recipes when [Skeleton is the right fit](skeleton.md#choose-a-foundati
 
 ## State, callbacks, and snippets
 
-Use props and callbacks, not `bind:` on framework state. Keep names, state updates, contrast, validation, fetching, and persistence application-owned. These examples start floating widgets closed; see the [composition contracts](skeleton.md#composition-contracts) for snippets, theme inheritance, SSR, and stable IDs.
+These recipes use props and callbacks for controlled widget state; native fields can still use `bind:`. The app owns accessible names, contrast, validation, fetching, and persistence. These examples start floating widgets closed; see the [composition contracts](skeleton.md#composition-contracts) for snippets, theme inheritance, SSR, and stable IDs.
 
 | Component | Controlled prop | Callback payload |
 | --- | --- | --- |
-| Tabs | `value: string` | `onValueChange(e)` → `e.value` |
+| Tabs | `value: string \| null`; this recipe always selects a panel | `onValueChange(e)` → `e.value` (declared `string`) |
 | Accordion | `value: string[]` | `onValueChange(e)` → `e.value` |
 | Switch | `checked: boolean` | `onCheckedChange(e)` → `e.checked` |
 | Tooltip, Popover, Dialog | `open: boolean` | `onOpenChange(e)` → `e.open` |

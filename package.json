@@ -11,9 +11,11 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@internationalized/date": "3.12.4",
-    "bits-ui": "2.24.0",
+    "@skeletonlabs/skeleton": "5.0.7",
+    "@skeletonlabs/skeleton-svelte": "5.0.7",
     "svelte": "5.60.2",
     "svelte-check": "4.7.9",
+    "tailwindcss": "4.3.5",
     "typescript": "6.0.3"
   }
 }

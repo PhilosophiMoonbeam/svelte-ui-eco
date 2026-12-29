@@ -1,6 +1,6 @@
 # Visual design and responsive composition
 
-Start with the task and visual brief, then reuse the app's working visual system and components. CSS, Tailwind, and Skeleton core tokens implement visual choices; native HTML, [Skeleton Svelte](skeleton.md), or [Bits UI](bits-ui.md) can own the interaction. A styled widget brings defaults, not an art direction. Keep one interaction owner per widget and use [accessibility.md](accessibility.md) to verify the result.
+Start with the task and visual brief, then reuse the app's working visual system and components. CSS, Tailwind, and Skeleton core tokens implement visual choices; native HTML or [Skeleton Svelte](skeleton.md) can own the interaction. A styled widget brings defaults, not an art direction. Keep one interaction owner per widget and use [accessibility.md](accessibility.md) to verify the result.
 
 - [Write a visual brief before markup](#write-a-visual-brief-before-markup)
 - [Establish a small visual system](#establish-a-small-visual-system)
@@ -43,7 +43,7 @@ Calibrate one representative screen before repeating components. Use real-length
 
 Try the task with a keyboard, at narrow and wide widths and enlarged text, and with reduced motion and forced colors. Check that focus stays visible, the task is still complete without animation, and the rendered foregrounds, controls, and state indicators have adequate contrast in the schemes the design supports. Let actual content and controls set the breakpoints, not a preferred column count.
 
-Compare [Fieldnotes](#responsive-page-shell) with the [Northlight appointment calendar](../examples/ThemedCalendar.svelte). One is an editorial project browser in scoped CSS; the other frames a focused decision with Tailwind and Skeleton core, while Bits owns the date grid interaction. Neither is a framework look to copy by default.
+Compare the editorial [Fieldnotes shell](#responsive-page-shell), the focused [Northlight appointment calendar](../examples/ThemedCalendar.svelte), and the operational [release workroom](architecture.md#worked-slice-releaseworkroom). The workroom puts the queue beside the draft when space permits; on narrow screens, selection comes first. For a smaller display task, [ReleaseSummary.svelte](../examples/ReleaseSummary.svelte) derives completion from the checklist beside a separate quality measurement. Choose the hierarchy that supports the task, not a framework look.
 
 Optional effects belong to the brief, not to a mandatory redesign:
 
@@ -61,9 +61,9 @@ Names such as `preset-glass-*`, `preset-gradient-*`, `preset-input-success/error
 - At narrow widths, stack filter controls and reduce outer padding before reducing text size. Preserve source/reading order; the first card should remain first on every screen.
 - Use local horizontal scrolling for genuinely wide tables, not for the entire app. Check an open mobile navigation panel, long labels, and enlarged text, not only the closed initial screenshot.
 
-Use a named `<nav>` with real links for page sections; a desktop rail is still navigation, not an ARIA menu. If it has its own scroll area, verify the last link remains reachable by keyboard and touch at short viewport heights. Use the [navigation example](../examples/DisclosureNavigation.svelte) for disclosure or tabs when the content needs that interaction.
+Use a named `<nav>` with real links for page sections; a desktop rail is still navigation, not an ARIA menu. If it has its own scroll area, verify the last link remains reachable by keyboard and touch at short viewport heights. Use [the responsive shell](#responsive-page-shell) for native mobile disclosure, or the [Tabs recipe](skeleton-recipes.md#tabs-controlled-local-panels) for switching panels in place, not for routing.
 
-Use logical properties such as `padding-inline`, `border-inline-end`, `inset-inline-start`, and `text-align: start`. Set `dir` at the actual locale boundary and confirm the configured direction reaches Bits UI parts and portalled content where needed. Check traversal and popup placement in both directions; [mirror only directional icons](lucide-patterns.md).
+Use logical properties such as `padding-inline`, `border-inline-end`, `inset-inline-start`, and `text-align: start`. Set `dir` at the actual locale boundary and confirm that Skeleton widgets and portaled content use the same direction. Check traversal and popup placement in both directions; [mirror only directional icons](lucide-patterns.md).
 
 ## Content, states, and visual assets
 
@@ -123,9 +123,9 @@ limits. Local traces diagnose regressions; they do not establish field results.
 
 ## Responsive page shell
 
-[ResponsiveShell.svelte](../examples/ResponsiveShell.svelte) is a complete Fieldnotes page with four sample community project briefs, real fragment links, and working filters. Copy it into an existing Svelte 5.60.2 app and render `<ResponsiveShell />` from `App.svelte` or `+page.svelte`. It supplies the page's `main` landmark, so do not mount it inside another `main`. No Bits UI, Skeleton, Tailwind, icon package, server route, or asset is needed.
+[ResponsiveShell.svelte](../examples/ResponsiveShell.svelte) is a complete Fieldnotes page with four sample community project briefs, real fragment links, and working filters. Copy it into an existing Svelte 5.60.2 app and render `<ResponsiveShell />` from `App.svelte` or `+page.svelte`. It supplies the page's `main` landmark, so do not mount it inside another `main`. No Skeleton, Tailwind, icon package, server route, or asset is needed.
 
-Use one `main` landmark and a skip link to the main content. On narrow screens, put a native `details` disclosure labeled **Page navigation** before the main area. On wider screens, show a navigation rail and hide the narrow disclosure with `display: none` so its links leave the tab order. Both presentations should point to the same real sections. Tab panels are not a replacement for these links; use Bits UI Tabs only when switching panels in place.
+Use one `main` landmark and a skip link to the main content. On narrow screens, put a native `details` disclosure labeled **Page navigation** before the main area. On wider screens, show a navigation rail and hide the narrow disclosure with `display: none` so its links leave the tab order. Both presentations should point to the same real sections. Tab panels are not a replacement for these links.
 
 Start with a single-column grid. Add a bounded rail and flexible `minmax(0, 1fr)` content column when long labels and enlarged text fit without clipping. Let content determine the number of card columns; keep card heights flexible. Use logical alignment and spacing so the rail and skip link move with direction. Keep a visible focus indicator on the skip link when revealed.
 

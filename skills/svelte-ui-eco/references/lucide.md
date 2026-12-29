@@ -111,25 +111,9 @@ With optional Skeleton CSS, its `.btn`/`.btn-icon` direct-child SVG rules may af
 
 The SVGs render during SSR; only the client-only controls wait for mount.
 
-### Bits UI tooltip trigger
+### Skeleton tooltip for an icon button
 
-Follow [the overlay example](../examples/Overlays.svelte) for `Tooltip.Provider`, `Tooltip.Root`, and `Tooltip.Content`. Keep an icon decorative and name the actual button. If the default trigger button is adequate, put the icon inside it. If replacing it, pass names, handlers, and other attributes to `Tooltip.Trigger` and spread the resulting props onto the real button. Do not nest a button or overwrite generated handlers and ARIA relationships after spreading. See [composition](../examples/Composition.svelte) and the official [child snippet contract](https://www.bits-ui.com/docs/child-snippet/llms.txt).
-
-**Markup fragment:** place inside the Bits tooltip root, with `Copy` imported from `@lucide/svelte/icons/copy`:
-
-```svelte
-<Tooltip.Trigger type="button" aria-label="Copy link">
-  {#snippet child({ props })}
-    <button {...props}><Copy aria-hidden="true" focusable="false" /></button>
-  {/snippet}
-</Tooltip.Trigger>
-```
-
-Wire the real copy action through `onclick` on `Tooltip.Trigger`. The name “Copy link” is present whether the tooltip is closed or open; use the tooltip for supplementary information, such as what kind of link is copied. Check hover, keyboard focus, Escape, and the description while open.
-
-### Optional: existing Skeleton compound tooltip
-
-For an existing [`@skeletonlabs/skeleton-svelte` 5.0.7 Tooltip](https://www.skeleton.dev/docs/svelte/framework-components/tooltip), the equivalent composition uses `element(attributes)`, not Bits' `child({ props })`, with a separate `Portal` and `Tooltip.Positioner`. Keep this as its own widget root; for new compound tooltip integrations, use the Bits pattern above. The example uses the application's existing Skeleton CSS/theme and Tailwind setup.
+Use [`@skeletonlabs/skeleton-svelte` 5.0.7 Tooltip](https://www.skeleton.dev/docs/svelte/framework-components/tooltip) for a managed hint. This example uses the application's [Skeleton CSS, theme, and Tailwind setup](skeleton.md#add-styled-skeleton-components). The button has its own name; only supplementary text goes in the portalled tooltip.
 
 **File: `SkeletonIconTooltip.svelte`**
 ```svelte
@@ -168,7 +152,7 @@ For an existing [`@skeletonlabs/skeleton-svelte` 5.0.7 Tooltip](https://www.skel
 <p role="status">Count: {count}</p>
 ```
 
-Pass button attributes and the action to `Tooltip.Trigger` before it merges them with the generated props. Spread those attributes on one real button and keep the icon its direct child. Add one, then focus or hover Reset counter, dismiss the supplementary tooltip with Escape, and activate Reset counter by keyboard. Verify the button stays named when closed and the panel fits a narrow viewport.
+Pass the button's name and `onclick` action to `Tooltip.Trigger`. In `element(attributes)`, spread the merged `attributes` onto one real button without overriding its handlers or ARIA relationships. Keep the decorative SVG a direct child. Add one, then focus or hover Reset counter, dismiss the supplementary tooltip with Escape, and activate Reset counter by keyboard. Verify the button stays named when closed and the panel fits a narrow viewport.
 
 ## Finite runtime selection
 

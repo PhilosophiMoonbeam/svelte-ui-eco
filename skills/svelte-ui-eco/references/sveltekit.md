@@ -1,11 +1,11 @@
-# Bits UI in SvelteKit 3.1+
+# Native HTML and Skeleton 5 in SvelteKit 3.1+
 
 This reference covers Kit routing, SSR and actions. Standalone Svelte 5 does not need Kit. Kit `3.1.0` is the floor for this guidance; `3.5.0` is the exact baseline. Kit 2 conventions below are migration context. Check the installed release's declarations and source before applying a version-sensitive contract.
 
 - [Verify the project before changing it](#verify-the-project-before-changing-it)
 - [Runes, props, snippets and events](#runes-props-snippets-and-events)
 - [Page state and request isolation](#page-state-and-request-isolation)
-- [Bits state across routes](#bits-state-across-routes)
+- [Skeleton state across routes](#skeleton-state-across-routes)
 - [Lucide rendering and subtree scope](#lucide-rendering-and-subtree-scope)
 - [Browser-only work and cleanup](#browser-only-work-and-cleanup)
 - [Purposeful motion](#purposeful-motion)
@@ -26,7 +26,7 @@ For the Kit 3.1+ target, migrate these historical Kit 2 conventions:
 - Kit no longer generates `$lib`. Declare `"#lib/*": "./src/lib/*"` in `package.json` `imports`, then migrate every `$lib` import/re-export to `#lib` with explicit file extensions. Add a bare `#lib` mapping only if a real barrel exists and callers need it. Relative imports remain valid. [Vite 8.3.6](https://github.com/vitejs/vite/releases/tag/v8.3.6) fixed resolution of `#` subpath imports in the dependency optimizer; the 8.4.1 baseline includes that fix. Keep the explicit mapping, not an alias workaround.
 - Use `$app/env`, including `import { browser } from '$app/env'` for runtime guards. Kit 3.5.0 still ships [`$app/environment`](https://unpkg.com/@sveltejs/kit@3.5.0/src/runtime/app/environment/index.js) as a deprecated compatibility re-export; do not use it in new code.
 - `$app/stores` was **removed**, not merely deprecated. `$env/...` modules are **deprecated** in favor of `$app/env/private` and `$app/env/public`.
-- Ordinary Bits interactions and page actions do not require experimental remote functions or Svelte's experimental async compiler option. That compiler option concerns top-level component `await`, async derived expressions and awaited markup, not ordinary async event handlers or navigation callbacks.
+- Skeleton widget interactions and ordinary page actions do not require remote functions or Svelte's experimental async compiler option. That compiler option concerns top-level component `await`, async derived expressions and awaited markup, not ordinary async event handlers or navigation callbacks.
 
 Sources: [Kit 3 migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3), [Kit 3.5.0 metadata](https://registry.npmjs.org/@sveltejs%2Fkit/3.5.0) and [exact declarations](https://unpkg.com/@sveltejs/kit@3.5.0/types/index.d.ts).
 
@@ -47,9 +47,9 @@ Use runes in new components. Do not add legacy `export let` or `$:` declarations
 
 `let draft = $state(data.value)` takes an initial value; it does not track future `data` changes. For a live display, use `$derived(data.value)`. For an editable draft, choose an explicit reset or reinitialization policy instead of silently overwriting the user's edits in an effect.
 
-Use DOM event properties such as `onclick` and callbacks declared by the component. Read `event.currentTarget` from the event argument. Event modifiers are not attached to event properties: call `event.preventDefault()` only when the behavior requires it. For Bits bindings and callbacks, use the installed primitive's prop types rather than assuming every prop is bindable.
+Use DOM event properties such as `onclick` and callbacks declared by the component. Read `event.currentTarget` from the event argument. Event modifiers are not attached to event properties: call `event.preventDefault()` only when the behavior requires it. For controlled Skeleton state, use the component's documented prop and callback, for example `open` and `onOpenChange` with `e.open` on `Dialog`; do not assume state props are bindable.
 
-New components receive snippets as props and render them with `{@render children()}`. Pass named `{#snippet ...}` blocks as named props; type them as `Snippet` or `Snippet<[ArgumentType]>` from `svelte`. When delegating a Bits part with `child`, forward the supplied props to the actual element, including the handlers and attributes that implement the interaction. See [Bits fundamentals](bits-ui.md) and the separate [Skeleton component contract](skeleton.md#add-styled-skeleton-components).
+New components receive snippets as props and render them with `{@render children()}`. Pass named `{#snippet ...}` blocks as named props; type them as `Snippet` or `Snippet<[ArgumentType]>` from `svelte`. When replacing a Skeleton part with `element(attributes)`, spread the supplied attributes onto the actual element, including the handlers and ARIA relationships that implement the interaction. See [Skeleton composition](skeleton.md#composition-contracts).
 
 A standalone native wrapper demonstrates typed props, `$bindable`, a snippet, derived state and a hydration-safe ID. A parent can use `<NameField bind:value={name}>Help text</NameField>` with `let name = $state('')`.
 
@@ -76,9 +76,9 @@ A standalone native wrapper demonstrates typed props, `$bindable`, a snippet, de
 {/if}
 ```
 
-Keep a native control's `name`, label and form participation. A Bits value in `$state` does not automatically appear in `FormData`; use the primitive's documented form props where available, or one named input that represents the value. Inspect actual submissions for selected, empty, disabled, and reset cases. Use native controls when the form must be editable without JavaScript.
+Keep a native control's `name`, label and form participation. A Skeleton value in `$state` does not automatically appear in `FormData`: render the supported generated anatomy, such as `Switch.HiddenInput` with `name` on `Switch`. If the generated field does not represent the server payload, use a named native input for that value instead; for example, serialize the selected Combobox ID rather than naming the text input and submitting its query. Inspect actual submissions for selected, empty, disabled, and reset cases. Use native controls when the form must be editable without JavaScript.
 
-Sources: [runes and snippets migration](https://svelte.dev/docs/svelte/v5-migration-guide), [props and IDs](https://svelte.dev/docs/svelte/$props), [Bits state management](https://www.bits-ui.com/docs/state-management/llms.txt), [Bits child snippets](https://www.bits-ui.com/docs/child-snippet/llms.txt).
+Sources: [runes and snippets migration](https://svelte.dev/docs/svelte/v5-migration-guide), [props and IDs](https://svelte.dev/docs/svelte/$props), [Skeleton fundamentals](https://www.skeleton.dev/docs/svelte/get-started/fundamentals.md), [Switch form recipe](skeleton-recipes.md#switch-and-native-inputs-one-state-model-two-apis).
 
 ## Page state and request isolation
 
@@ -129,15 +129,15 @@ During SSR, read `$app/state` in component rendering, not a server utility or `l
 
 Sources: [request isolation and context](https://svelte.dev/docs/kit/state-management), [application state](https://svelte.dev/docs/kit/$app-state), [navigation](https://svelte.dev/docs/kit/$app-navigation), [shallow routing](https://svelte.dev/docs/kit/shallow-routing), [exact Kit 3.5.0 declarations](https://unpkg.com/@sveltejs/kit@3.5.0/types/index.d.ts), [removed stores](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-stores-(removed)).
 
-## Bits state across routes
+## Skeleton state across routes
 
-- **Local interaction:** keep hover, floating-menu state and transient dialog state in the owning component. For a dialog that must be available on every route, keep its Bits root and parts inside one persistent layout instance. A portal moves DOM; it does not move ownership or let triggers outside the root share its context. If several features need to open it, expose an instance-owned command through layout context and deliberately choose a valid focus-return target.
-- **Navigation:** use ordinary links for route changes, including in a shell or a delegated menu link. Keep link semantics and Bits props when composing a part that supports `child`; do not nest an anchor inside a button. Derive `aria-current` from the active route. Use Tabs for in-page panels, not as a substitute for route links.
+- **Local interaction:** keep hover, floating-menu state and transient dialog state in the owning component. For a dialog that must be available on every route, keep one `Dialog` root and its parts inside a persistent layout instance. Put `Portal` inside that owner; it moves DOM, not context. If several features need to open it, expose an instance-owned command through layout context and deliberately choose a valid focus-return target.
+- **Navigation:** use ordinary `<a href="…">` links for route changes, and derive `aria-current` from the active route. In an action menu that includes a link, render the anchor itself with `Menu.Item`'s `element(attributes)` snippet and preserve the generated attributes. Do not nest an anchor inside a button or navigate again from `onSelect`; verify ordinary and modified activation. Use Tabs for in-page panels, not as a substitute for route links.
 - **Shareable state:** keep filters or a selected panel in URL search parameters when they must survive reload or be shareable. Derive the model from the current URL; write a copy on user actions rather than synchronizing two independent models in effects. Use normal navigation or a native GET form when server loads need the parameters. Use shallow navigation only for a client-side view of the already-rendered route.
 - **History-only state:** use typed `page.state` for state scoped to the browser history entry. It is not an SSR source. Avoid reopening a modal during hydration from persisted client-only state unless the UX explicitly calls for that behavior.
-- **Route lifecycle:** persistent layouts do not remount on each navigation. Decide whether an overlay stays open or closes on route replacement. If using `afterNavigate` registered during initialization, account for initial entry and shallow updates; don't focus an opener that the old route removed. Test that destination focus and announcements still work. Keep an ordinary same-route close restoring focus to its trigger.
+- **Route lifecycle:** persistent layouts do not remount on each navigation. Decide whether an overlay stays open or closes on route replacement. If using `afterNavigate` registered during initialization, account for initial entry and shallow updates; don't focus an opener that the old route removed. Give each page a descriptive `<title>` for Kit's route announcement and a visible main heading. Test that destination focus and announcements still work. Keep an ordinary same-route close restoring focus to its trigger.
 
-Sources: [Kit state management](https://svelte.dev/docs/kit/state-management), [Kit navigation](https://svelte.dev/docs/kit/$app-navigation), [Bits child snippets](https://www.bits-ui.com/docs/child-snippet/llms.txt).
+Sources: [Kit state management](https://svelte.dev/docs/kit/state-management), [Kit navigation](https://svelte.dev/docs/kit/$app-navigation), [Kit accessibility](https://svelte.dev/docs/kit/accessibility), [Skeleton composition](skeleton.md#composition-contracts).
 
 ## Lucide rendering and subtree scope
 
@@ -350,7 +350,7 @@ Sources: [load](https://svelte.dev/docs/kit/load), [server-only modules](https:/
 
 ## Global CSS, layout children and hydration
 
-Bits UI needs no global stylesheet. Import an existing application stylesheet once in the root layout. If adopting Tailwind or optional Skeleton CSS, use the ordered imports, forms prerequisite, and shared-source paths in [setup](setup.md#global-css-and-dependency-scanning). Do not substitute a Tailwind dependency scan for the Skeleton widget stylesheet or remove unrelated app sources and themes.
+Import the application's global stylesheet once in the root layout. When using styled Skeleton Svelte widgets, import Tailwind, Skeleton core, the Skeleton Svelte stylesheet, and the chosen theme in that order. For core-only styling omit the framework import. Follow the forms prerequisite and shared-source guidance in [setup](setup.md#global-css-and-dependency-scanning); do not substitute a Tailwind dependency scan for the widget stylesheet or remove unrelated app sources and themes.
 
 Minimal root layout; merge into the existing layout, retaining its providers and shell:
 
@@ -373,7 +373,7 @@ If using an optional Skeleton theme, set a deterministic `data-theme` on `<html>
 - A pre-hydration theme bootstrap must respect CSP and must not alter Svelte-owned markup into a different tree. Do not add an unreviewed inline script or generic client theme singleton just to hide a flash.
 - CSS media queries can apply system preferences before hydration without reading browser globals in component initialization.
 
-Kit handles hydration for its routes; do not call `mount` or `hydrate` manually in a Kit layout. If the server rendered a Bits trigger but none of its interactions work, inspect client startup and hydration errors before changing CSS. If it responds without decoration, inspect the [styling](styling.md).
+Kit handles hydration for its routes; do not call `mount` or `hydrate` manually in a Kit layout. If the server rendered a Skeleton trigger but none of its interactions work, inspect client startup and hydration errors before changing CSS. If it responds without decoration, inspect the [styling reference](styling.md).
 
 Sources: [layout routing](https://svelte.dev/docs/kit/routing#layout), [props IDs](https://svelte.dev/docs/svelte/$props#props-id), [server hooks and HTML transforms](https://svelte.dev/docs/kit/hooks#Server-hooks-handle).
 
@@ -464,6 +464,6 @@ Named actions use `action="?/save"`; do not combine named and default actions on
 
 For a native file input using `bind:files`, [Svelte 5.58.1](https://github.com/sveltejs/svelte/releases/tag/svelte@5.58.1) fixed the binding so it also updates when the form resets. This includes the default enhanced reset after a successful action; failure still does not reset the form.
 
-Remote forms are a separate API, not a prerequisite for Bits or ordinary server actions. Kit 3.5.0 exposes remote `form` from `$app/server`, with typed fields (for example, `fields.name.as('text')`), validation issues, schema preflight, and a form-specific `.enhance(...)` method. If required, verify the installed API, configuration, schema, and native submission path; do not confuse it with `use:enhance` from `$app/forms`.
+Remote forms are a separate API, not a prerequisite for Skeleton widgets or ordinary server actions. Kit 3.5.0 exposes remote `form` from `$app/server`, with typed fields (for example, `fields.name.as('text')`), validation issues, schema preflight, and a form-specific `.enhance(...)` method. If required, verify the installed API, configuration, schema, and native submission path; do not confuse it with `use:enhance` from `$app/forms`.
 
 Sources: [form actions](https://svelte.dev/docs/kit/form-actions), [exact Kit 3.5.0 forms/fail/redirect/error and remote-form types](https://unpkg.com/@sveltejs/kit@3.5.0/types/index.d.ts), [exact enhancement implementation](https://unpkg.com/@sveltejs/kit@3.5.0/src/runtime/app/forms/client.js), [Kit 3 enhancement changes](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-forms), [optional remote forms](https://svelte.dev/docs/kit/remote-functions#form).
