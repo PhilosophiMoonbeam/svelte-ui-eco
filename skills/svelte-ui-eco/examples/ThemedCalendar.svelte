@@ -45,7 +45,7 @@
   >
     <DatePicker.Context>
       {#snippet children(api)}
-        {@const selectedDate = api().value[0]}
+        {const selectedDate = $derived(api().value[0])}
         <DatePicker.Content class="border-0 p-0">
           <DatePicker.View view="day">
             <DatePicker.ViewControl class="items-center">

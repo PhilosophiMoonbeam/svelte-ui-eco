@@ -1,20 +1,25 @@
 {
   "name": "svelte-ui-eco",
   "private": true,
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "check": "bun --bun biome ci --error-on-warnings .",
     "check:examples": "bun --bun svelte-check --tsconfig ./tsconfig.examples.json --fail-on-warnings",
-    "lint": "bun --bun biome lint --error-on-warnings .",
-    "format": "bun --bun biome format --write ."
+    "check:tools": "bun check --no-script --no-pretty -p tsconfig.json",
+    "lint": "bun --bun biome lint --error-on-warnings . && bun run lint:tests",
+    "lint:tests": "bun lint --no-script --max-warnings 0 tests",
+    "format": "bun fmt package.json biome.jsonc tsconfig.json tsconfig.examples.json .omp/lsp.json .github/workflows/quality.yml \"tests/**/*.ts\"",
+    "test": "bun test --isolate tests"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.12",
     "@internationalized/date": "3.12.4",
     "@skeletonlabs/skeleton": "5.0.7",
     "@skeletonlabs/skeleton-svelte": "5.0.7",
-    "svelte": "5.60.2",
-    "svelte-check": "4.7.9",
+    "@types/bun": "1.5.0",
+    "@typescript/native": "npm:typescript@7.1.2",
+    "svelte": "5.63.0",
+    "svelte-check": "4.8.2",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3"
   }

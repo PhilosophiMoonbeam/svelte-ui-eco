@@ -1,0 +1,15 @@
+{
+  "typescript-native": { "disabled": true },
+  "typescript-language-server": { "disabled": true },
+  "typescript-bun": {
+    "command": "bun",
+    "args": [
+      "--no-install",
+      "./node_modules/@typescript/native/lib/tsc.js",
+      "--lsp",
+      "--stdio"
+    ],
+    "fileTypes": ["ts", "tsx", "mts", "cts", "js", "jsx", "mjs", "cjs"],
+    "rootMarkers": ["tsconfig.json", "jsconfig.json", "package.json"]
+  }
+}

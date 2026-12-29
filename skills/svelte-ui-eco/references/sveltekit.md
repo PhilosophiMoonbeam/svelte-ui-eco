@@ -1,6 +1,6 @@
 # Native HTML and Skeleton 5 in SvelteKit 3.1+
 
-This reference covers Kit routing, SSR and actions. Standalone Svelte 5 does not need Kit. Kit `3.1.0` is the floor for this guidance; `3.5.0` is the exact baseline. Kit 2 conventions below are migration context. Check the installed release's declarations and source before applying a version-sensitive contract.
+This reference covers Kit routing, SSR and actions. Standalone Svelte 5 does not need Kit. Kit `3.1.0` is the floor for this guidance; `3.7.0` is the exact baseline. Kit 2 conventions below are migration context. Check the installed release's declarations and source before applying a version-sensitive contract.
 
 - [Verify the project before changing it](#verify-the-project-before-changing-it)
 - [Runes, props, snippets and events](#runes-props-snippets-and-events)
@@ -17,18 +17,20 @@ This reference covers Kit routing, SSR and actions. Standalone Svelte 5 does not
 
 Inspect the manifest, lockfile, installed versions, route and layout structure, Vite configuration, and existing form and state conventions. Follow [setup](setup.md) for the Bun toolchain and exact dependency pins; CSS and icons are optional. Retain compatible configuration and explicit deployment adapters. For new Kit apps deploying to Bun, use the official `@sveltejs/adapter-bun` and [exercise its built server](setup.md#build-and-run-the-production-bun-server), including native form POSTs with a matching `ORIGIN` for plain HTTP. For other production targets, use the target-specific adapter. An adapter update or `vite preview` is not proof of production hosting compatibility.
 
-Starting in [Kit 3.4.0](https://github.com/sveltejs/kit/releases/tag/@sveltejs%2Fkit@3.4.0), an adapter can replace Kit's default Node preview server by setting `vite.customPreview: true` and supplying a Vite plugin with `configurePreviewServer`. Kit 3.5.0 includes this adapter API; it is not an app setup option or a requirement for Bun.
+With Bun 1.5.0, keep TypeScript `6.0.3` for Kit sync and the Bun adapter build, and run `bun --bun svelte-kit sync` after installing dev dependencies and before checking. Kit 3.7.0 supports the released TypeScript 7.1+ compiler API and generated route types with `7.1.2` under Node; it is Bun's synchronous transport that fails ([Bun #39747](https://github.com/oven-sh/bun/issues/39747)). See the [TypeScript paths](setup.md#typescript-paths) for the separate native and Svelte checks.
+
+Starting in [Kit 3.4.0](https://github.com/sveltejs/kit/releases/tag/@sveltejs%2Fkit@3.4.0), an adapter can replace Kit's default Node preview server by setting `vite.customPreview: true` and supplying a Vite plugin with `configurePreviewServer`. This is an adapter API, not an app setup option or a requirement for Bun.
 
 For the Kit 3.1+ target, migrate these historical Kit 2 conventions:
 
 - Move supported settings to `sveltekit({ ... })` from `@sveltejs/kit/vite` in `vite.config.*`. Preserve the adapter, required preprocessors and compiler options, then remove obsolete `svelte.config.*`. If using Tailwind, put its Vite plugin before `sveltekit()`.
 - Kit 3 no longer generates `.svelte-kit/tsconfig.json`. Change the root `tsconfig.json`/`jsconfig.json` to extend `$app/tsconfig`, explicitly set `include: ["src", "test", "*"]` and `exclude: ["src/service-worker"]`, and merge custom source/test paths and compiler options. Do not disable `isolatedModules` or `verbatimModuleSyntax`. A TypeScript service worker uses its own config extending `$app/tsconfig/service-worker`. See [setup](setup.md) for complete configuration and the [Kit 3 `$app/tsconfig` migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-tsconfig).
-- Kit no longer generates `$lib`. Declare `"#lib/*": "./src/lib/*"` in `package.json` `imports`, then migrate every `$lib` import/re-export to `#lib` with explicit file extensions. Add a bare `#lib` mapping only if a real barrel exists and callers need it. Relative imports remain valid. [Vite 8.3.6](https://github.com/vitejs/vite/releases/tag/v8.3.6) fixed resolution of `#` subpath imports in the dependency optimizer; the 8.4.1 baseline includes that fix. Keep the explicit mapping, not an alias workaround.
-- Use `$app/env`, including `import { browser } from '$app/env'` for runtime guards. Kit 3.5.0 still ships [`$app/environment`](https://unpkg.com/@sveltejs/kit@3.5.0/src/runtime/app/environment/index.js) as a deprecated compatibility re-export; do not use it in new code.
+- Kit no longer generates `$lib`. Declare `"#lib/*": "./src/lib/*"` in `package.json` `imports`, then migrate every `$lib` import/re-export to `#lib` with explicit file extensions. Add a bare `#lib` mapping only if a real barrel exists and callers need it. Relative imports remain valid. [Vite 8.3.6](https://github.com/vitejs/vite/releases/tag/v8.3.6) fixed resolution of `#` subpath imports in the dependency optimizer; the current baseline includes that fix. Keep the explicit mapping, not an alias workaround.
+- Use `$app/env`, including `import { browser } from '$app/env'` for runtime guards. Kit 3.7.0 still ships [`$app/environment`](https://unpkg.com/@sveltejs/kit@3.7.0/src/runtime/app/environment/index.js) as a deprecated compatibility re-export; do not use it in new code.
 - `$app/stores` was **removed**, not merely deprecated. `$env/...` modules are **deprecated** in favor of `$app/env/private` and `$app/env/public`.
 - Skeleton widget interactions and ordinary page actions do not require remote functions or Svelte's experimental async compiler option. That compiler option concerns top-level component `await`, async derived expressions and awaited markup, not ordinary async event handlers or navigation callbacks.
 
-Sources: [Kit 3 migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3), [Kit 3.5.0 metadata](https://registry.npmjs.org/@sveltejs%2Fkit/3.5.0) and [exact declarations](https://unpkg.com/@sveltejs/kit@3.5.0/types/index.d.ts).
+Sources: [Kit 3 migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3), [Kit 3.7.0 metadata](https://registry.npmjs.org/@sveltejs/kit/3.7.0) and [exact declarations](https://unpkg.com/@sveltejs/kit@3.7.0/types/index.d.ts).
 
 ## Runes, props, snippets and events
 
@@ -127,7 +129,7 @@ If the application requires authentication, authenticate from the request's cook
 
 During SSR, read `$app/state` in component rendering, not a server utility or `load`; those have their own request event. Avoid child-to-parent context writes during SSR that change already-rendered markup.
 
-Sources: [request isolation and context](https://svelte.dev/docs/kit/state-management), [application state](https://svelte.dev/docs/kit/$app-state), [navigation](https://svelte.dev/docs/kit/$app-navigation), [shallow routing](https://svelte.dev/docs/kit/shallow-routing), [exact Kit 3.5.0 declarations](https://unpkg.com/@sveltejs/kit@3.5.0/types/index.d.ts), [removed stores](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-stores-(removed)).
+Sources: [request isolation and context](https://svelte.dev/docs/kit/state-management), [application state](https://svelte.dev/docs/kit/$app-state), [navigation](https://svelte.dev/docs/kit/$app-navigation), [shallow routing](https://svelte.dev/docs/kit/shallow-routing), [exact Kit 3.7.0 declarations](https://unpkg.com/@sveltejs/kit@3.7.0/types/index.d.ts), [removed stores](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-stores-(removed)).
 
 ## Skeleton state across routes
 
@@ -161,7 +163,7 @@ Keep the link outside the icon condition. The [declaration tag](https://svelte.d
 
 For consistent initial defaults in one route subtree, call `setLucideProps({ size: 20, strokeWidth: 1.75 })` from `@lucide/svelte/context` during the instance `<script>` of the layout or the narrower ancestor that owns the icons. The defaults reach descendants rendered through the layout's `children` snippet without changing sibling routes outside that layout. The API accepts a **props object**, not a getter or provider factory; do not set it in `load`, a module script, `onMount`, or a global mutable singleton. Keep request-specific defaults instance-owned and deterministic through hydration. For reactive updates or exceptions, pass explicit props to the icon rather than assuming replacement or mutation of defaults propagates. See [subtree defaults](lucide.md#subtree-defaults).
 
-Sources: [exact Lucide 1.88.0 context implementation](https://unpkg.com/@lucide/svelte@1.88.0/dist/context.js), [Svelte context](https://svelte.dev/docs/svelte/context), [Svelte 5 dynamic components](https://svelte.dev/docs/svelte/v5-migration-guide#sveltecomponent-is-no-longer-necessary).
+Sources: [exact Lucide 1.96.0 context implementation](https://unpkg.com/@lucide/svelte@1.96.0/dist/context.js), [Svelte context](https://svelte.dev/docs/svelte/context), [Svelte 5 dynamic components](https://svelte.dev/docs/svelte/v5-migration-guide#sveltecomponent-is-no-longer-necessary).
 
 ## Browser-only work and cleanup
 
@@ -210,7 +212,7 @@ Transitions can retain outgoing elements until the outro completes; do not assum
 
 Use the current `Spring`/`Tween` classes, not the deprecated `spring`/`tweened` stores. Set `.target` and read `.current`; use `.set(value, options)` when options are needed. `Spring.set` accepts `{ instant: true }`; `Tween.set` accepts `{ duration: 0 }` for an immediate update. Read `prefersReducedMotion.current`, not the media-query object as a boolean. Pass zero duration to Svelte transitions and list animations when motion is reduced: global CSS duration overrides do not disable their Web Animations API effects.
 
-Do not use a motion promise as an operation's completion signal. In Svelte 5.60.2, a superseded pending `Spring.set` promise rejects; an interrupted tween's promise need not resolve. Handle rejected spring promises when chaining them. Keep motion state per component and stop owned animation work on destruction.
+Do not use a motion promise as an operation's completion signal. In Svelte 5.63.0, a superseded pending `Spring.set` promise rejects; an interrupted tween's promise need not resolve. Handle rejected spring promises when chaining them. Keep motion state per component and stop owned animation work on destruction.
 
 Standalone optional feedback for a local JavaScript-only selection, not a persisted operation:
 
@@ -251,7 +253,7 @@ The server and first client render both start at scale 1 with the same text and 
 
 Attachments run in browser effects and may rerun when their synchronous reactive dependencies change. Return cleanup synchronously to remove listeners, disconnect observers, cancel animation frames or destroy a library instance before rerun/unmount. Attach to a DOM element; a component receives an attachment only if its implementation forwards the attachment-bearing props to an element. Existing library actions remain valid; do not mechanically replace them. Neither attachments nor these motion APIs require experimental async compilation.
 
-Sources: [motion APIs](https://svelte.dev/docs/svelte/svelte-motion), [exact spring implementation](https://unpkg.com/svelte@5.60.2/src/motion/spring.js), [exact tween implementation](https://unpkg.com/svelte@5.60.2/src/motion/tweened.js), [transitions and reduced motion](https://svelte.dev/docs/svelte/transition), [keyed-list animation](https://svelte.dev/docs/svelte/animate), [attachments](https://svelte.dev/docs/svelte/@attach), [experimental async scope](https://svelte.dev/docs/svelte/await-expressions).
+Sources: [motion APIs](https://svelte.dev/docs/svelte/svelte-motion), [exact spring implementation](https://unpkg.com/svelte@5.63.0/src/motion/spring.js), [exact tween implementation](https://unpkg.com/svelte@5.63.0/src/motion/tweened.js), [transitions and reduced motion](https://svelte.dev/docs/svelte/transition), [keyed-list animation](https://svelte.dev/docs/svelte/animate), [attachments](https://svelte.dev/docs/svelte/@attach), [experimental async scope](https://svelte.dev/docs/svelte/await-expressions).
 
 ### Route view transitions
 
@@ -334,7 +336,7 @@ Merge into the existing global stylesheet:
 
 Kit 3 shallow `goto` calls also invoke navigation hooks; skip them when the effect is for route replacement only. Unsupported browsers and reduced-motion users navigate normally. A new navigation releases and skips the previous decoration; destruction does the same. Observe all three transition promises: duplicate `view-transition-name` values, skipped transitions or a rejected update callback can reject them. Consuming decoration failures does not replace Kit's navigation/error handling. Keep names unique among simultaneously rendered elements, retain route titles, focus and announcements, and test rapid navigation, Back/Forward and interrupted updates.
 
-Sources: [Kit navigation lifecycle](https://svelte.dev/docs/kit/$app-navigation#onNavigate), [Kit view-transition pattern](https://svelte.dev/docs/kit/faq#How-do-I-use-the-view-transitions-API), [Kit 3 shallow-navigation changes](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-navigation-Changes-to-shallow-routing), [exact Kit 3.5.0 router](https://unpkg.com/@sveltejs/kit@3.5.0/src/runtime/client/client.js), [startViewTransition](https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition), [transition promises](https://developer.mozilla.org/en-US/docs/Web/API/ViewTransition), [skipping transitions](https://developer.mozilla.org/en-US/docs/Web/API/ViewTransition/skipTransition).
+Sources: [Kit navigation lifecycle](https://svelte.dev/docs/kit/$app-navigation#onNavigate), [Kit view-transition pattern](https://svelte.dev/docs/kit/faq#How-do-I-use-the-view-transitions-API), [Kit 3 shallow-navigation changes](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-navigation-Changes-to-shallow-routing), [exact Kit 3.7.0 router](https://unpkg.com/@sveltejs/kit@3.7.0/src/runtime/client/client.js), [startViewTransition](https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition), [transition promises](https://developer.mozilla.org/en-US/docs/Web/API/ViewTransition), [skipping transitions](https://developer.mozilla.org/en-US/docs/Web/API/ViewTransition/skipTransition).
 
 ## Load, secrets and serialization
 
@@ -346,7 +348,7 @@ Do not import private code into a component or universal loader, even indirectly
 
 Server `load` results must be serializable by Kit's `devalue` transport. Conservative results use plain objects, arrays, strings, numbers, booleans and null; Kit also supports types such as `Date`, `Map`, `Set` and `BigInt`. Do not return database clients, functions, DOM nodes or arbitrary class instances without a deliberately implemented transport. Use generated `PageServerLoad`, `PageLoad`, `PageProps` and `Actions` types from `./$types` rather than duplicating their shapes.
 
-Sources: [load](https://svelte.dev/docs/kit/load), [server-only modules](https://svelte.dev/docs/kit/server-only-modules), [exact Kit 3.5.0 import guard](https://unpkg.com/@sveltejs/kit@3.5.0/src/exports/vite/plugins/guard.js), [environment variables](https://svelte.dev/docs/kit/environment-variables), [exact environment implementation](https://unpkg.com/@sveltejs/kit@3.5.0/src/core/env.js), [exact Kit 3.5.0 types](https://unpkg.com/@sveltejs/kit@3.5.0/types/index.d.ts).
+Sources: [load](https://svelte.dev/docs/kit/load), [server-only modules](https://svelte.dev/docs/kit/server-only-modules), [exact Kit 3.7.0 import guard](https://unpkg.com/@sveltejs/kit@3.7.0/src/exports/vite/plugins/guard.js), [environment variables](https://svelte.dev/docs/kit/environment-variables), [exact environment implementation](https://unpkg.com/@sveltejs/kit@3.7.0/src/core/env.js), [exact Kit 3.7.0 types](https://unpkg.com/@sveltejs/kit@3.7.0/types/index.d.ts).
 
 ## Global CSS, layout children and hydration
 
@@ -464,6 +466,6 @@ Named actions use `action="?/save"`; do not combine named and default actions on
 
 For a native file input using `bind:files`, [Svelte 5.58.1](https://github.com/sveltejs/svelte/releases/tag/svelte@5.58.1) fixed the binding so it also updates when the form resets. This includes the default enhanced reset after a successful action; failure still does not reset the form.
 
-Remote forms are a separate API, not a prerequisite for Skeleton widgets or ordinary server actions. Kit 3.5.0 exposes remote `form` from `$app/server`, with typed fields (for example, `fields.name.as('text')`), validation issues, schema preflight, and a form-specific `.enhance(...)` method. If required, verify the installed API, configuration, schema, and native submission path; do not confuse it with `use:enhance` from `$app/forms`.
+Remote forms are a separate API, not a prerequisite for Skeleton widgets or ordinary server actions. Kit 3.7.0 exposes remote `form` from `$app/server`, with typed fields (for example, `fields.name.as('text')`), validation issues, schema preflight, and a form-specific `.enhance(...)` method. If required, verify the installed API, configuration, schema, and native submission path; do not confuse it with `use:enhance` from `$app/forms`.
 
-Sources: [form actions](https://svelte.dev/docs/kit/form-actions), [exact Kit 3.5.0 forms/fail/redirect/error and remote-form types](https://unpkg.com/@sveltejs/kit@3.5.0/types/index.d.ts), [exact enhancement implementation](https://unpkg.com/@sveltejs/kit@3.5.0/src/runtime/app/forms/client.js), [Kit 3 enhancement changes](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-forms), [optional remote forms](https://svelte.dev/docs/kit/remote-functions#form).
+Sources: [form actions](https://svelte.dev/docs/kit/form-actions), [exact Kit 3.7.0 forms/fail/redirect/error and remote-form types](https://unpkg.com/@sveltejs/kit@3.7.0/types/index.d.ts), [exact enhancement implementation](https://unpkg.com/@sveltejs/kit@3.7.0/src/runtime/app/forms/client.js), [Kit 3 enhancement changes](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-forms), [optional remote forms](https://svelte.dev/docs/kit/remote-functions#form).

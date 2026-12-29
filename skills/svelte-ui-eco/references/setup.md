@@ -11,33 +11,40 @@ Choose standalone Svelte or SvelteKit based on application requirements, not com
 
 | Package or tool | Baseline |
 | --- | --- |
-| Svelte | `5.60.2` |
+| Svelte | `5.63.0` |
 | `@internationalized/date` (declare directly when imported) | `3.12.4` |
-| Bun | `1.4.5` |
-| Vite / `@sveltejs/vite-plugin-svelte` | `8.4.1` / `7.3.3` |
-| SvelteKit (only for Kit projects) | `3.5.0` |
-| Official `@sveltejs/adapter-bun` (new Kit apps deploying to Bun) | `1.0.3` |
-| TypeScript / `svelte-check` (optional Kit tooling) | `6.0.3` / `4.7.9` |
+| Bun | `1.5.0` |
+| Vite / `@sveltejs/vite-plugin-svelte` | `8.4.6` / `7.4.0` |
+| SvelteKit (only for Kit projects) | `3.7.0` |
+| Official `@sveltejs/adapter-bun` (new Kit apps deploying to Bun) | `1.0.4` |
+| `typescript` for Bun Kit sync/build and Bun `svelte-check` | `6.0.3` |
+| Native TypeScript for editor/tooling where supported | `7.1.2` |
+| `svelte-check` for Svelte files | `4.8.2` |
+| `sv` (optional scaffold and migration CLI) | `1.12.1` |
 | Tailwind CSS / `@tailwindcss/vite` (optional styling) | `4.3.5` each |
 | `@skeletonlabs/skeleton` (optional themes and CSS utilities) | `5.0.7` |
 | `@skeletonlabs/skeleton-svelte` (optional styled components) | `5.0.7` |
-| `@lucide/svelte` (optional icons) | `1.88.0` |
+| `@lucide/svelte` (optional icons) | `1.96.0` |
 
 The [Skeleton core manifest](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/package.json) declares a Tailwind peer of `^4.0.0`. The [Skeleton Svelte manifest](https://unpkg.com/@skeletonlabs/skeleton-svelte@5.0.7/package.json) declares a Svelte peer of `^5.40.0` and supplies its own `@internationalized/date` dependency.
 
-The Kit instructions target **Kit 3.1+**; the exact baseline is [Kit 3.5.0](https://registry.npmjs.org/@sveltejs/kit/3.5.0) with Svelte `^5.57.1`, Vite `^8.0.12`, Svelte Vite plugin `^7.0.0`, and optional TypeScript `^6.0.0 || ^7.1.0`. Keep TypeScript `6.0.3`: stable TypeScript `7.0.2` satisfies neither Kit's range nor [svelte-check 4.7.9](https://registry.npmjs.org/svelte-check/4.7.9), which accepts TypeScript 5 or 6. This Kit boundary does not apply to standalone Svelte.
+The Kit instructions target **Kit 3.1+**; the exact baseline is [Kit 3.7.0](https://registry.npmjs.org/@sveltejs/kit/3.7.0) with Svelte `^5.57.1`, Vite `^8.0.12`, Svelte Vite plugin `^7.0.0`, and optional TypeScript `^6.0.0 || ^7.1.0`. The [official Bun adapter 1.0.4](https://registry.npmjs.org/@sveltejs/adapter-bun/1.0.4) declares a Kit peer of `^3.0.0-next.0` and a Bun engine of `>=1.4.0`; the pins above satisfy both.
 
-The [official Bun adapter 1.0.3](https://registry.npmjs.org/@sveltejs/adapter-bun/1.0.3) declares a Kit peer of `^3.0.0-next.0` and a Bun engine of `>=1.4.0`; the Kit and Bun pins above satisfy both.
+### TypeScript paths
 
-Use Bun for baseline project commands. For an explicitly Node-targeted production adapter, verify its runtime requirements as well as the toolchain engines: Kit requires `>=22.17`, the [Svelte Vite plugin 7.3.3](https://registry.npmjs.org/@sveltejs/vite-plugin-svelte/7.3.3) requires `^20.19 || ^22.12 || >=24`, and [Vite 8.4.1](https://registry.npmjs.org/vite/8.4.1) requires `^20.19 || >=22.12`. The three ranges intersect at Node 22.17+ within 22.x, or 24+.
+- **Plain TypeScript:** [Bun Check](https://bun.com/docs/runtime/check) uses Bun's built-in TypeScript 7.1 checker, independent of the installed `typescript` package. Use `bun check --no-script -p <config>` for a project scoped to plain TypeScript. It can check explicit imports of generated Kit route types, but cannot generate them; run Kit sync first. If an editor needs the separate [native compiler package](https://registry.npmjs.org/typescript/7.1.2) alongside TypeScript 6, use the alias `"@typescript/native": "npm:typescript@7.1.2"` for editor tooling that supports it. The alias is not needed by Bun Check or the scaffold.
+- **Svelte files:** Use ordinary [svelte-check 4.8.2](https://registry.npmjs.org/svelte-check/4.8.2) with TypeScript `6.0.3` under Bun. The checker was also verified with `7.1.2` under Node. The separate [Svelte content mapper](https://registry.npmjs.org/@sveltejs/ts-content-mapper/0.2.2) can map `.svelte` files for native type diagnostics when external code is allowed (`--runExternalCode`) and its server runs under Node. The Bun-only mapper path does not work on this baseline, and mapped type diagnostics do not replace Svelte compiler, CSS, or accessibility diagnostics.
+- **Kit sync and build:** Kit 3.7.0 supports TypeScript 7.1+ through the released [`typescript/sync` and `typescript/ast` APIs](https://unpkg.com/@sveltejs/kit@3.7.0/src/core/sync/typescript/ts7.js); it generated route types with `7.1.2` under Node. On Bun 1.5.0 the synchronous transport fails on `stdout._handle.fd` ([Bun #39747](https://github.com/oven-sh/bun/issues/39747)). Kit uses the synchronous API, so a working async client does not solve this. Keep `typescript@6.0.3` for Kit sync, dev, and build with the Bun adapter. The Node result confirms Kit's compiler support; it is not an alternative build runtime for `adapter-bun`.
 
-Pins and a committed lockfile define a reproducible dependency set, not a guarantee that the application works. For an existing app on another supported release, compare that release's framework, plugin, and adapter contracts rather than assuming the baseline certifies it. Use ordinary `svelte-check` for the TypeScript baseline, not its experimental `--tsgo` mode.
+For an explicitly Node-targeted workflow, check the chosen adapter's requirements as well as the toolchain's Node engines: Kit requires `>=22.17`, the [Svelte Vite plugin 7.4.0](https://registry.npmjs.org/@sveltejs/vite-plugin-svelte/7.4.0) requires `^20.19 || ^22.12 || >=24`, and [Vite 8.4.6](https://registry.npmjs.org/vite/8.4.6) requires `^20.19.0 || >=22.12.0`. The three ranges intersect at Node 22.17+ within 22.x, or 24+. These are Node constraints, not prerequisites for the Bun workflow below.
+
+Pins and a committed lockfile define a reproducible dependency set, not a guarantee that the application works. For an existing app on another supported release, compare that release's framework, plugin, and adapter contracts rather than assuming the baseline certifies it.
 
 ## Existing project
 
 Inspect the app's manifest, lockfile, installed versions, scripts, Vite settings, entry point or root layout, and global styles. Keep the existing compatible toolchain, adapter, and package manager. Do not add a second lockfile.
 
-In a Bun workspace, `bun pm ls` inspects installed versions and `bun info @sveltejs/kit@3.5.0 peerDependencies` reads exact published metadata without updating dependencies. Compare that metadata with the consuming app's manifest and lockfile; do not force conflicting peers. If an install hook needs changes outside scope, report the prerequisite instead of proceeding or masking the failure.
+In a Bun workspace, `bun pm ls` inspects installed versions and `bun info @sveltejs/kit@3.7.0 peerDependencies` reads exact published metadata without updating dependencies. Compare that metadata with the consuming app's manifest and lockfile; do not force conflicting peers. If an install hook needs changes outside scope, report the prerequisite instead of proceeding or masking the failure.
 
 Using DatePicker with `parseDate` and the `DateValue` type from `@skeletonlabs/skeleton-svelte` needs no separate date dependency. Only if your workspace imports values or types from `@internationalized/date` itself, as the [themed Calendar example](../examples/ThemedCalendar.svelte) does, add it directly:
 
@@ -45,17 +52,17 @@ Using DatePicker with `parseDate` and the `DateValue` type from `@skeletonlabs/s
 bun add --exact @internationalized/date@3.12.4
 ```
 
-Do not upgrade Svelte or Kit implicitly. A Kit version below the supported floor needs a separately scoped [framework migration](migration.md) before applying the Kit-specific configuration below. Check existing install hooks before adding packages; for Bun-managed Kit sync, use `bun --bun svelte-kit sync` rather than a Node shebang or a fallback that hides failure.
+Do not upgrade Svelte or Kit implicitly. A Kit version below the supported floor needs a separately scoped [framework migration](migration.md) before applying the Kit-specific configuration below. Check existing install hooks before adding packages. If `prepare` runs Kit sync unconditionally, move that step out of the hook for a production-only install: run `bun --bun svelte-kit sync` explicitly after installing dev dependencies and before checking. Keep unrelated required hooks. Do not use a fallback that hides sync failure.
 
 ## Greenfield standalone Svelte
 
-With Bun `1.4.5`, create a minimal Vite app without Kit, a widget library, or a styling stack:
+With Bun `1.5.0`, create a minimal Vite app without Kit, a widget library, or a styling stack:
 
 ```sh
 mkdir my-svelte-app
 cd my-svelte-app
-printf '%s\n' '{"private":true,"type":"module","packageManager":"bun@1.4.5"}' > package.json
-bun add --dev --exact svelte@5.60.2 vite@8.4.1 @sveltejs/vite-plugin-svelte@7.3.3
+printf '%s\n' '{"private":true,"type":"module","packageManager":"bun@1.5.0"}' > package.json
+bun add --dev --exact svelte@5.63.0 vite@8.4.6 @sveltejs/vite-plugin-svelte@7.4.0
 mkdir -p src
 ```
 
@@ -97,42 +104,41 @@ mount(App, { target: document.getElementById('app') });
 Use the native component in [First interactive check](#first-interactive-check) as `src/App.svelte`, then start Vite:
 
 ```sh
-bunx --bun vite
+bun --bun vite dev
 ```
 
-Commit `bun.lock`. See [Vite's project entry documentation](https://vite.dev/guide/).
+Run `bun --bun vite build` to produce the standalone client bundle. Commit `bun.lock`. See [Vite's project entry documentation](https://vite.dev/guide/).
 
-For a standalone app that already owns an SSR entry, use `hydrate` on server-rendered markup rather than calling `mount` on it. [Svelte 5.59.1](https://github.com/sveltejs/svelte/releases/tag/svelte@5.59.1) aligned the `mount` and `hydrate` type parameters so a union of the two is callable in a shared entry point. The 5.60.2 baseline includes that alignment; Kit still owns its own hydration.
+For a standalone app that already owns an SSR entry, use `hydrate` on server-rendered markup rather than calling `mount` on it. [Svelte 5.59.1](https://github.com/sveltejs/svelte/releases/tag/svelte@5.59.1) aligned the `mount` and `hydrate` type parameters so a union of the two is callable in a shared entry point. The current baseline includes that alignment; Kit still owns its own hydration.
 
 ## Greenfield SvelteKit
 
 Use Kit only when the app needs Kit features. Generate a minimal TypeScript app without installing scaffold versions:
 
 ```sh
-bunx --bun sv@1.7.1 create --template minimal --types ts --no-add-ons --no-install my-kit-app
+bunx --bun sv@1.12.1 create --template minimal --types ts --no-add-ons --no-install my-kit-app
 cd my-kit-app
 ```
 
-For JavaScript, use `--no-types` instead of `--types ts`. Before the first install, delete `@sveltejs/adapter-auto` from the scaffold's `devDependencies` in `package.json`. Apply the TypeScript (or JavaScript) and Vite configuration below (`vite.config.js` for JavaScript), remove any obsolete `svelte.config.*`, and merge these fields into the scaffold manifest. Keep the other scripts and `"type": "module"`. The install hook runs Kit sync, which reads the Vite config.
-
-```json
-{
-  "packageManager": "bun@1.4.5",
-  "scripts": {
-    "prepare": "bun --bun svelte-kit sync"
-  }
-}
-```
+For JavaScript, use `--no-types` instead of `--types ts`. Before the first install, delete `@sveltejs/adapter-auto` from `devDependencies` and remove any generated `scripts.prepare` that invokes `svelte-kit sync` from `package.json`. Set `"packageManager": "bun@1.5.0"`, keeping `"type": "module"` and the other scripts. Apply the TypeScript (or JavaScript) and Vite configuration below (`vite.config.js` for JavaScript), and remove any obsolete `svelte.config.*`.
 
 For a new app deploying to Bun, install the Kit baseline with the official `@sveltejs/adapter-bun` package in the application workspace:
 
 ```sh
-bun add --dev --exact svelte@5.60.2 @sveltejs/kit@3.5.0 vite@8.4.1 @sveltejs/vite-plugin-svelte@7.3.3 typescript@6.0.3 svelte-check@4.7.9 @sveltejs/adapter-bun@1.0.3
+bun add --dev --exact svelte@5.63.0 @sveltejs/kit@3.7.0 vite@8.4.6 @sveltejs/vite-plugin-svelte@7.4.0 typescript@6.0.3 svelte-check@4.8.2 @sveltejs/adapter-bun@1.0.4
 ```
 
-In an app without TypeScript tooling, omit `typescript` and `svelte-check`. If production does not run on Bun, substitute the target-specific adapter in both the install command and the Vite config, and follow that adapter's deployment instructions. Using Bun to install dependencies does not require using it in production. Keep any compatible explicit adapter in an existing app; don't switch it as part of UI setup. If maintaining an `adapter-auto` deployment, note that version 9 detects Cloudflare Workers, not Pages. Inspect remaining scaffold dependencies for incompatible peers and commit `bun.lock`.
+In an app without TypeScript tooling, omit `typescript` and `svelte-check`. If production does not run on Bun, substitute the target-specific adapter in both the install command and the Vite config, and use that target's build and deployment instructions. Using Bun to install dependencies does not require using it in production. Keep any compatible explicit adapter in an existing app; don't switch it as part of UI setup. Inspect remaining scaffold dependencies for incompatible peers and commit `bun.lock`.
 
-Use the native component in [First interactive check](#first-interactive-check) as `src/routes/+page.svelte`, then run `bun run --bun dev`. Kit owns hydration; do not add a manual mount entry.
+Use the native component in [First interactive check](#first-interactive-check) as `src/routes/+page.svelte`. In the Bun app, generate Kit types explicitly after installing dev dependencies and before checking. Repeat sync before checks in a fresh checkout or after changes that affect generated types. Skip only the `svelte-check` command if you omitted the checker:
+
+```sh
+bun --bun svelte-kit sync
+bun --bun svelte-check --tsconfig ./tsconfig.json --fail-on-warnings
+bun run --bun dev
+```
+
+Kit owns hydration; do not add a manual mount entry.
 
 ### Build and run the production Bun server
 
@@ -145,7 +151,7 @@ HOST=127.0.0.1 PORT=4000 ORIGIN=http://127.0.0.1:4000 bun ./build
 
 Open `http://127.0.0.1:4000`. On plain HTTP, set `ORIGIN` to the exact scheme, host and port used by the browser. Without a configured origin, the adapter assumes HTTPS by default; a mismatch can cause Kit to reject native form POSTs as cross-origin. Exercise the [form recipe](sveltekit.md#native-form-actions-with-progressive-enhancement) against this server with JavaScript disabled as well as enabled. In deployment, use the actual public origin, which may differ from the listener behind a proxy.
 
-Deploy the `build` directory, the app's `package.json`, and any production dependencies. To install only production dependencies in the deployment directory, copy `bun.lock` alongside the manifest and run `bun install --production --frozen-lockfile`. See the [official Bun adapter guide](https://svelte.dev/docs/kit/adapter-bun/llms.txt) for deployment and trusted proxy settings.
+Deploy the `build` directory, the app's `package.json`, and any production dependencies. To install only production dependencies in the deployment directory, copy `bun.lock` alongside the manifest and run `bun install --production --frozen-lockfile`. An unconditional `prepare` that runs `svelte-kit sync` is incompatible with this install: Kit is a dev dependency and its executable is absent. Run sync in development or CI after installing dev dependencies, not at deploy time. Do not skip trusted lifecycles to work around the app's hook. See the [official Bun adapter guide](https://svelte.dev/docs/kit/adapter-bun/llms.txt) for deployment and trusted proxy settings.
 
 ## First interactive check
 
@@ -195,7 +201,7 @@ Tab to the first trigger and press Enter or Space. Its content and expanded stat
 ## Lucide when icons are useful
 
 ```sh
-bun add --exact @lucide/svelte@1.88.0
+bun add --exact @lucide/svelte@1.96.0
 ```
 
 Lucide supplies inline SVG, not interaction, and needs no CSS import or browser initializer. See [Lucide](lucide.md) for imports, accessible use, and the separately optional [Lab pattern](lucide-patterns.md#custom-icon-data-and-lab). For route lists and layout context, see [SvelteKit integration](sveltekit.md#lucide-rendering-and-subtree-scope).
@@ -220,7 +226,7 @@ The application's root `tsconfig.json` (or `jsconfig.json` for JavaScript) must 
 
 For an existing project, merge these fields into its configuration rather than replacing the file: preserve application `compilerOptions` and other supported settings, retain additional source and test paths in `include`, and retain existing exclusions alongside `src/service-worker`. `$app/tsconfig` supplies essential `isolatedModules` and `verbatimModuleSyntax` options; do not disable them when merging. If the project has a TypeScript service worker, give it a separate `src/service-worker/tsconfig.json` extending `$app/tsconfig/service-worker`, as described in the same migration guide.
 
-Sources: [Kit 3 `$app/tsconfig` migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-tsconfig), [exact 3.5.0 tsconfig generator](https://unpkg.com/@sveltejs/kit@3.5.0/src/core/sync/write_tsconfig/index.js).
+Sources: [Kit 3 `$app/tsconfig` migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#$app-tsconfig), [exact 3.7.0 tsconfig generator](https://unpkg.com/@sveltejs/kit@3.7.0/src/core/sync/write_tsconfig/index.js).
 
 ### Vite integration
 
@@ -240,7 +246,7 @@ export default defineConfig({
 
 If existing components require `vitePreprocess()`, keep its import from `@sveltejs/vite-plugin-svelte` and pass `preprocess: vitePreprocess()` to `sveltekit(...)`. Migrate Kit 3 module imports as described below; moving configuration alone is insufficient.
 
-Sources: [Kit 3 configuration migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#Configuration), [exact Kit 3.5.0 declarations](https://unpkg.com/@sveltejs/kit@3.5.0/types/index.d.ts).
+Sources: [Kit 3 configuration migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3#Configuration), [exact Kit 3.7.0 declarations](https://unpkg.com/@sveltejs/kit@3.7.0/types/index.d.ts).
 
 ### Kit 3 package imports and environment
 
@@ -256,13 +262,13 @@ Sources: [Kit 3 configuration migration](https://svelte.dev/docs/kit/migrating-t
 
 Replace every `$lib/...` import and re-export with `#lib/...`, including in wrappers, tests, and shared helpers. Include the actual filename extension: `src/lib/components/ProfileCard.svelte` becomes `#lib/components/ProfileCard.svelte`; `src/lib/utils.ts` becomes `#lib/utils.ts` (or `.js` for a JavaScript file). The mapping does not create files or infer directory indexes. If callers import bare `$lib`, also map `"#lib": "./src/lib/index.ts"` (or `.js`) to the real barrel file and migrate those callers to `#lib`. Remove obsolete `files.lib` and `$lib` alias overrides; for a custom library directory, point the package mapping at that directory instead. Do not add a `$lib` compatibility alias.
 
-Use `$app/env` instead of `$app/environment`. The [compatibility module shipped in Kit 3.5.0](https://unpkg.com/@sveltejs/kit@3.5.0/src/runtime/app/environment/index.js) still re-exports `$app/env` and warns in development. The public `browser`, `building`, `dev`, and `version` exports remain available:
+Use `$app/env` instead of `$app/environment`. The [compatibility module shipped in Kit 3.7.0](https://unpkg.com/@sveltejs/kit@3.7.0/src/runtime/app/environment/index.js) still re-exports `$app/env` and warns in development. The public `browser`, `building`, `dev`, and `version` exports remain available:
 
 ```ts
 import { browser, building, dev, version } from '$app/env';
 ```
 
-`$app/stores` is removed: migrate to read-only rune-reactive `$app/state`, not `$page`/`subscribe`/`set`. For environment configuration, export `variables = defineEnvVars({...})` from `src/env.ts`/`.js`, importing `defineEnvVars` from `@sveltejs/kit/env`; public/static default false. Runtime values are read at startup, not per request; without a schema values must exist but may be empty. Keep private values out of browser imports; public values are deliberately exposed. Sources: [Kit 3 import migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3), [environment variables](https://svelte.dev/docs/kit/environment-variables), [exact 3.5.0 declarations](https://unpkg.com/@sveltejs/kit@3.5.0/types/index.d.ts).
+`$app/stores` is removed: migrate to read-only rune-reactive `$app/state`, not `$page`/`subscribe`/`set`. For environment configuration, export `variables = defineEnvVars({...})` from `src/env.ts`/`.js`, importing `defineEnvVars` from `@sveltejs/kit/env`; public/static default false. Runtime values are read at startup, not per request; without a schema values must exist but may be empty. Keep private values out of browser imports; public values are deliberately exposed. Sources: [Kit 3 import migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3), [environment variables](https://svelte.dev/docs/kit/environment-variables), [exact 3.7.0 declarations](https://unpkg.com/@sveltejs/kit@3.7.0/types/index.d.ts).
 
 ## Global CSS and dependency scanning
 
@@ -343,4 +349,4 @@ If using the Cerberus theme, set `data-theme="cerberus"` on the existing `<html>
 | Package or prop error | Check the workspace lockfile, peer resolution, and installed public declarations. See [sources](sources.md). |
 | Kit reports obsolete config, aliases or missing `.svelte-kit/tsconfig.json` | Migrate the Kit configuration and imports above. |
 
-For a Bun-managed setup, run its existing check and build scripts with `bun run --bun check` (if defined) and `bun run --bun build`; `--bun` also runs executables with Node shebangs under Bun. A successful build does not establish keyboard, focus, form, or hydration behavior. Use the [example mounting guide](../examples/README.md) to exercise the relevant controls and the [SvelteKit form recipe](sveltekit.md#native-form-actions-with-progressive-enhancement) for a native/enhanced submission comparison.
+For a Bun-managed Kit setup, run `bun --bun svelte-kit sync` after installing dev dependencies and before checking. Run existing check and build scripts with `bun run --bun check` (if defined) and `bun run --bun build`; `--bun` runs executables with Node shebangs under Bun. A successful build does not establish keyboard, focus, form, or hydration behavior. Use the [example mounting guide](../examples/README.md) to exercise the relevant controls and the [SvelteKit form recipe](sveltekit.md#native-form-actions-with-progressive-enhancement) for a native/enhanced submission comparison.

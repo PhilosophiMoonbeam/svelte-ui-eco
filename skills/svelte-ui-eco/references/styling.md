@@ -97,7 +97,7 @@ Sources: [Colors](https://www.skeleton.dev/docs/svelte/design/colors), [Presets]
 
 ## Lucide icon styling
 
-Use icons where they improve recognition. The optional `@lucide/svelte@1.88.0` package renders inline SVG; it needs no icon stylesheet, Tailwind plugin, dependency scan, or DOM initializer. See [Lucide](lucide.md).
+Use icons where they improve recognition. The optional `@lucide/svelte@1.96.0` package renders inline SVG; it needs no icon stylesheet, Tailwind plugin, dependency scan, or DOM initializer. See [Lucide](lucide.md).
 
 The default stroke is `currentColor`, so icons inherit the surrounding foreground, including Skeleton preset contrast colors and theme changes. Prefer inherited color or a local semantic `text-*` utility to hardcoded icon colors; an explicit `color` prop sets the SVG stroke and replaces that inheritance. Check the actual foreground in both schemes rather than assuming every palette shade adapts.
 
@@ -105,7 +105,7 @@ Keep the rendered SVG a **direct child** of a Skeleton `btn` or `btn-icon`. Thei
 
 Choose one owner for each property: component `size`/`strokeWidth` props or local CSS. CSS width/height and `stroke-width` override SVG presentation attributes; avoid blanket global `.lucide` overrides. See [Lucide](lucide.md) for accessible controls and subtree defaults.
 
-Sources: [Lucide Svelte styling](https://lucide.dev/guide/svelte/advanced/global-styling), [pinned SVG rendering](https://unpkg.com/@lucide/svelte@1.88.0/dist/Icon.svelte), [pinned SVG attribute generation](https://unpkg.com/@lucide/svelte@1.88.0/dist/utils/buildLucideIconNode.js), [Skeleton button sizing](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/utilities/buttons.css), [Tailwind stroke width](https://tailwindcss.com/docs/stroke-width).
+Sources: [Lucide Svelte styling](https://lucide.dev/guide/svelte/advanced/global-styling), [pinned SVG rendering](https://unpkg.com/@lucide/svelte@1.96.0/dist/Icon.svelte), [pinned SVG attribute generation](https://unpkg.com/@lucide/svelte@1.96.0/dist/utils/buildLucideIconNode.js), [Skeleton button sizing](https://unpkg.com/@skeletonlabs/skeleton@5.0.7/src/utilities/buttons.css), [Tailwind stroke width](https://tailwindcss.com/docs/stroke-width).
 
 ## Typography, spacing, and responsive layout
 

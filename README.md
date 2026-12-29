@@ -26,20 +26,28 @@ Follow the [skills CLI](https://github.com/vercel-labs/skills) prompts to select
 
 ## Compatibility
 
-Standalone modern Svelte 5 is supported. SvelteKit 3.1+ applies only to Kit-specific guidance; Kit 3.5.0 is the exact reference version, not the minimum. For a new Kit project targeting a Bun server, use the official Bun adapter. Retain a compatible existing toolchain and adapter for other deployment targets.
+Standalone modern Svelte 5 is supported. SvelteKit 3.1+ applies only to Kit-specific guidance; Kit 3.7.0 is the exact reference version, not the minimum. For a new Kit project targeting a Bun server, use the official Bun adapter. Retain a compatible existing toolchain and adapter for other deployment targets.
+
+This repository distributes a skill through GitHub. The standalone and Kit setups are references, not production services hosted by this project.
 
 | Package or tool | Reference version | Role |
 | --- | --- | --- |
-| Bun | 1.4.5 | Repository tooling and installation examples |
-| Svelte | 5.60.2 | Framework |
+| Bun | 1.5.0 | Repository tooling and installation examples |
+| Svelte | 5.63.0 | Framework |
+| Vite | 8.4.6 | Reference build tool |
+| `@sveltejs/vite-plugin-svelte` | 7.4.0 | Svelte integration for Vite |
+| Native TypeScript (`@typescript/native` alias) | 7.1.2 | Editor tooling and ordinary TypeScript checks |
+| `typescript` | 6.0.3 | Svelte diagnostics and Kit sync/build under Bun |
 | `@internationalized/date` | 3.12.4 | Direct dependency of the themed calendar example |
-| `@sveltejs/kit` | 3.5.0 | Kit-specific guidance only |
-| `@sveltejs/adapter-bun` | 1.0.3 | Production server for Bun-targeted Kit projects |
+| `@sveltejs/kit` | 3.7.0 | Kit-specific guidance only |
+| `@sveltejs/adapter-bun` | 1.0.4 | Production server for Bun-targeted Kit projects |
 | `@skeletonlabs/skeleton` | 5.0.7 | Tailwind-based themes, tokens, and presets |
 | `@skeletonlabs/skeleton-svelte` | 5.0.7 | Styled widgets with Zag-backed behavior |
 | `tailwindcss` | 4.3.5 | Styling utilities and the base for Skeleton core |
 | `@tailwindcss/forms` | 0.5.11 | Optional reset for Skeleton-styled native fields |
-| `@lucide/svelte` | 1.88.0 | Optional icons |
+| `@lucide/svelte` | 1.96.0 | Optional icons |
+
+Keep TypeScript 6.0.3 for `svelte-check` and Kit sync/build on Bun 1.5.0. The synchronous TypeScript 7.1.2 API that Kit uses fails under this Bun release. See the [Bun 1.5 qualification report](docs/bun-1.5-qualification.md) for the compatibility findings.
 
 ## Find the right guidance
 
@@ -53,13 +61,19 @@ Check installed declarations before applying a rolling documentation example. Se
 
 ## Contribute
 
-From the repository root, use Bun 1.4.5:
+From the repository root, use Bun 1.5.0:
 
 ```sh
-bun install --frozen-lockfile
+bun ci
 bun run check
+bun run format --check
+bun run check:tools
+bun run lint:tests
 bun run check:examples
+bun run test
 skills-ref validate skills/svelte-ui-eco
 ```
 
-Use the Agent Skills [`skills-ref`](https://github.com/agentskills/agentskills/tree/main/skills-ref) validator for package structure. Repository checks do not replace browser verification: exercise the affected keyboard, focus, layout, and form behavior and report only what you observed.
+Bun Format covers selected JSON, JSONC, YAML, and test TypeScript files. Bun Check and Bun Lint cover test TypeScript. Biome still checks documentation, configuration, and YAML policy. `svelte-check` treats example warnings as failures. Use the Agent Skills [`skills-ref`](https://github.com/agentskills/agentskills/tree/main/skills-ref) validator for package structure.
+
+The default `bun run test` suite does not replace browser verification. For UI changes, mount the affected example and exercise its keyboard, focus, layout, and form behavior in a browser. Report only what you observed.

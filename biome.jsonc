@@ -1,28 +1,29 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
-    "useIgnoreFile": true
+    "useIgnoreFile": true,
   },
   "files": {
     // Only first-party docs, config, and CI; leave the upstream spec, artwork, and local state alone.
     "includes": [
       "README.md",
       "AGENTS.md",
+      "docs/bun-1.5-qualification.md",
       "package.json",
       "biome.jsonc",
+      "tsconfig.json",
       "tsconfig.examples.json",
+      ".omp/lsp.json",
       ".github/workflows/**",
       "skills/svelte-ui-eco/**/*.md",
       // Local agent links target ignored files that are absent in CI.
-      "!!.hermes"
-    ]
+      "!!.hermes",
+    ],
   },
   "formatter": {
-    "enabled": true,
-    "indentStyle": "space",
-    "indentWidth": 2
+    "enabled": false,
   },
   "linter": {
     "rules": {
@@ -33,32 +34,22 @@
         "noDuplicateMapKeys": "error",
         // Null workflow event values (e.g. pull_request:) are valid.
         "noYamlEmptyMapKeys": "error",
-        "noYamlEmptySequenceEntries": "error"
-      }
-    }
+        "noYamlEmptySequenceEntries": "error",
+      },
+    },
   },
   "markdown": {
     "parser": {
-      "frontmatter": true
+      "frontmatter": true,
     },
-    // Keep published prose and fences as written; still format JSONC and workflow YAML.
-    "formatter": {
-      "enabled": false
-    }
-  },
-  "yaml": {
-    "formatter": {
-      "enabled": true,
-      "indentWidth": 2
-    }
   },
   "overrides": [
     {
       // Lint the skill's YAML frontmatter without linting contextual fences in other docs.
       "includes": ["skills/svelte-ui-eco/SKILL.md"],
       "markdown": {
-        "analyzeEmbeds": true
-      }
-    }
-  ]
+        "analyzeEmbeds": true,
+      },
+    },
+  ],
 }

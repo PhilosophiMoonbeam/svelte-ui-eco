@@ -2,7 +2,7 @@
 
 Use these eight complete Svelte components when the [decision guide](components.md) points to managed interaction. For other widgets or exact exports, see the [Skeleton 5.0.7 runtime inventory](skeleton.md#runtime-inventory).
 
-**Setup:** The recipes target Svelte **5.60.2**, Tailwind **4.3.5**, and `@skeletonlabs/skeleton` / `@skeletonlabs/skeleton-svelte` **5.0.7**. Follow the [installation and CSS order](skeleton.md#add-styled-skeleton-components) and [activate the imported theme](setup.md#load-the-stylesheet-and-activate-an-optional-theme) on `<html>` so default body portals inherit it. The form, Combobox, and Pagination recipes use Skeleton's styled native form controls: `bun add --dev --exact @tailwindcss/forms@0.5.11`, then add `@plugin '@tailwindcss/forms';` after the global CSS imports.
+**Setup:** The recipes target Svelte **5.63.0**, Tailwind **4.3.5**, and `@skeletonlabs/skeleton` / `@skeletonlabs/skeleton-svelte` **5.0.7**. Follow the [installation and CSS order](skeleton.md#add-styled-skeleton-components) and [activate the imported theme](setup.md#load-the-stylesheet-and-activate-an-optional-theme) on `<html>` so default body portals inherit it. The form, Combobox, and Pagination recipes use Skeleton's styled native form controls: `bun add --dev --exact @tailwindcss/forms@0.5.11`, then add `@plugin '@tailwindcss/forms';` after the global CSS imports.
 
 **Mount:** Copy a code block into the file named above it and follow the [mounting guide](../examples/README.md#install-and-mount). The recipes use local state, reset when remounted, and make no server mutations. For composed workflows, use the [standalone example index](../examples/README.md); for ownership decisions, see [Architecture](architecture.md).
 

@@ -18,7 +18,7 @@ Copy any of these independent Svelte components into an app. None requires Svelt
 
 ## Install and mount
 
-Use an existing Svelte 5 app or follow the [minimal standalone setup](../references/setup.md#greenfield-standalone-svelte). The reference version is **5.60.2**. For the first two examples, skip the CSS and package setup below.
+Use an existing Svelte 5 app or follow the [minimal standalone setup](../references/setup.md#greenfield-standalone-svelte). The reference version is Svelte **5.63.0**. For the first two examples, skip the CSS and package setup below.
 
 For a Vite app without Tailwind or Skeleton, add the stack and register `tailwindcss()` from `@tailwindcss/vite` before the Svelte or SvelteKit plugin in Vite. Keep compatible dependencies already in the app.
 

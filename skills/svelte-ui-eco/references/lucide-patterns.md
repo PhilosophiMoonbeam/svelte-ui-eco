@@ -1,6 +1,6 @@
 # Lucide patterns: typed consumers and advanced SVG
 
-These patterns extend the [Lucide guide](lucide.md) for optional `@lucide/svelte` 1.88.0 on Svelte 5.60.2. Use only what the application needs; no shared icon wrapper or registry is required. Copy each named fence into a file with that name. The examples use native controls and local CSS, without Tailwind or Skeleton; only the Lab example adds another package.
+These patterns extend the [Lucide guide](lucide.md) for optional `@lucide/svelte` 1.96.0 on Svelte 5.63.0. Use only what the application needs; no shared icon wrapper or registry is required. Copy each named fence into a file with that name. The examples use native controls and local CSS, without Tailwind or Skeleton; only the Lab example adds another package.
 
 ## Reactive consumer
 
@@ -100,7 +100,7 @@ Save these two files together and mount `ReactiveIconDemo.svelte`. Native stylin
 </fieldset>
 ```
 
-The conditional destructuring is on `$derived(...)` itself, so both bindings update when `rawKey` changes. Ordinary `const { icon } = someReactiveObject` in the instance script would read only once. In markup, a fragment inside a narrowed `{#if}` branch can use `{@const { icon: SelectedIcon } = choice}` rather than destructuring an absent value before narrowing. In this demo the fallback always provides the same fields, and only the SVG is conditional.
+The conditional destructuring is on `$derived(...)` itself, so both bindings update when `rawKey` changes. Ordinary `const { icon } = someReactiveObject` in the instance script would read only once. In Svelte 5.56 or later, use a [reactive declaration tag](https://svelte.dev/docs/svelte/declaration-tags) such as `{const { icon: SelectedIcon } = $derived(choice)}` inside the narrowed `{#if}` branch rather than destructuring an absent value before narrowing. In this demo the fallback always provides the same fields, and only the SVG is conditional.
 
 Expose only approved custom SVG attributes if needed, such as `stroke-linecap`; do not forward arbitrary attributes, child snippets, titles, or ARIA props from untrusted data. Check that switching heart to star updates the geometry without moving focus, changing size updates the computed dimensions, and `nonScalingStroke` affects the SVG shapes. An unknown key should leave the named text-only toggle usable.
 
@@ -212,15 +212,15 @@ Use the generic `Icon` with exactly one of `icon: LucideIconData` or `iconNode: 
 <Icon icon={addition} size={32} role="img" aria-label="Addition symbol in a circle" focusable="false" />
 ```
 
-### Optional Lucide Lab 0.22.0
+### Optional Lucide Lab 0.25.0
 
 Only the next file needs this separate experimental package:
 
 ```sh
-bun add --exact @lucide/lab@0.22.0
+bun add --exact @lucide/lab@0.25.0
 ```
 
-In 0.22.0, the named `pear` export is an array of two SVG path tuples compatible with `LucideIconNode[]`, not a component or a `LucideIconData` object. Use `iconNode`, not `icon`. Lab icons can graduate: for example, `jacket` was removed from Lab in [0.15.0](https://github.com/lucide-icons/lucide/releases/tag/@lucide%2Flab@0.15.0) and has a core component at [`@lucide/svelte/icons/jacket`](https://unpkg.com/@lucide/svelte@1.88.0/dist/icons/jacket.js) in 1.88.0. Check declarations before replacing a Lab import and drop Lab when no imports still need it.
+In 0.25.0, the named `pear` export is an array of two SVG path tuples compatible with `LucideIconNode[]`, not a component or a `LucideIconData` object. Use `iconNode`, not `icon`. Lab icons can graduate: for example, `jacket` was removed from Lab in [0.15.0](https://github.com/lucide-icons/lucide/releases/tag/@lucide%2Flab@0.15.0) and has a core component at [`@lucide/svelte/icons/jacket`](https://unpkg.com/@lucide/svelte@1.96.0/dist/icons/jacket.js) in 1.96.0. Check declarations before replacing a Lab import and drop Lab when no imports still need it.
 
 **File: `OptionalLabIcon.svelte`**
 ```svelte
@@ -239,5 +239,5 @@ Inspect the two components separately for inline SVG, the intended geometry, and
 ## Primary references
 
 - Current official guidance: [filled icons](https://lucide.dev/guide/svelte/advanced/filled-icons), [combining icons](https://lucide.dev/guide/svelte/advanced/combining-icons), and [Lucide Lab](https://lucide.dev/guide/svelte/advanced/with-lucide-lab).
-- Exact **@lucide/svelte 1.88.0**: [public types](https://unpkg.com/@lucide/svelte@1.88.0/dist/types.d.ts), [data types](https://unpkg.com/@lucide/svelte@1.88.0/dist/utils/types.d.ts), [Scan component forwarding](https://unpkg.com/@lucide/svelte@1.88.0/dist/icons/scan.svelte), [Icon implementation](https://unpkg.com/@lucide/svelte@1.88.0/dist/Icon.svelte), and [SVG construction](https://unpkg.com/@lucide/svelte@1.88.0/dist/utils/buildLucideIconNode.js).
-- Exact **@lucide/lab 0.22.0**: [metadata](https://registry.npmjs.org/@lucide/lab/0.22.0), [named ESM exports](https://unpkg.com/@lucide/lab@0.22.0/dist/esm/lucide-lab.js), [declarations](https://unpkg.com/@lucide/lab@0.22.0/dist/lucide-lab.d.ts), and [pear data](https://unpkg.com/@lucide/lab@0.22.0/dist/esm/icons/pear.js).
+- Exact **@lucide/svelte 1.96.0**: [public types](https://unpkg.com/@lucide/svelte@1.96.0/dist/types.d.ts), [data types](https://unpkg.com/@lucide/svelte@1.96.0/dist/utils/types.d.ts), [Scan component forwarding](https://unpkg.com/@lucide/svelte@1.96.0/dist/icons/scan.svelte), [Icon implementation](https://unpkg.com/@lucide/svelte@1.96.0/dist/Icon.svelte), and [SVG construction](https://unpkg.com/@lucide/svelte@1.96.0/dist/utils/buildLucideIconNode.js).
+- Exact **@lucide/lab 0.25.0**: [metadata](https://registry.npmjs.org/@lucide/lab/0.25.0), [named ESM exports](https://unpkg.com/@lucide/lab@0.25.0/dist/esm/lucide-lab.js), [declarations](https://unpkg.com/@lucide/lab@0.25.0/dist/lucide-lab.d.ts), and [pear data](https://unpkg.com/@lucide/lab@0.25.0/dist/esm/icons/pear.js).

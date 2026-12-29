@@ -1,18 +1,25 @@
 # Sources, version baseline, and distribution
 
-Standalone modern Svelte 5 is supported. The table pins reference versions for the different paths, not a dependency list. SvelteKit-specific guidance applies to Kit `>=3.1.0`; `3.5.0` is the exact reference version, not a minimum or a dependency of standalone examples. See [setup](setup.md) to select and configure the appropriate stack.
+Standalone modern Svelte 5 is supported. The table pins reference versions for the different paths, not a dependency list. SvelteKit-specific guidance applies to Kit `>=3.1.0`; `3.7.0` is the exact reference version, not a minimum or a dependency of standalone examples. See [setup](setup.md) to select and configure the appropriate stack.
 
 | Package or runtime | Exact baseline | Role |
 | --- | --- | --- |
-| [`svelte`](https://registry.npmjs.org/svelte/5.60.2) | `5.60.2` | Framework and compiler |
+| [`svelte`](https://registry.npmjs.org/svelte/5.63.0) | `5.63.0` | Framework and compiler |
 | [`@internationalized/date`](https://registry.npmjs.org/@internationalized/date/3.12.4) | `3.12.4` | Direct app dependency only when the app imports from it, as the [Calendar example](../examples/ThemedCalendar.svelte) does |
-| [Bun](https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5) | `1.4.5` | Reference runtime and package manager |
-| [`@sveltejs/kit`](https://registry.npmjs.org/@sveltejs/kit/3.5.0) | `3.5.0` | Kit applications only |
-| [`@sveltejs/adapter-bun`](https://registry.npmjs.org/@sveltejs/adapter-bun/1.0.3) | `1.0.3` | Official adapter for Kit applications deployed to Bun servers |
-| [`tailwindcss`](https://registry.npmjs.org/tailwindcss/4.3.5) | `4.3.5` | Styling utilities and Skeleton core peer |
+| [Bun](https://github.com/oven-sh/bun/releases/tag/bun-v1.5.0) | `1.5.0` | Reference runtime and package manager |
+| [`@types/bun`](https://registry.npmjs.org/@types/bun/1.5.0) | `1.5.0` | Types for Bun APIs |
+| [`vite`](https://registry.npmjs.org/vite/8.4.6) / [`@sveltejs/vite-plugin-svelte`](https://registry.npmjs.org/@sveltejs/vite-plugin-svelte/7.4.0) | `8.4.6` / `7.4.0` | Standalone and Kit tooling |
+| [`@sveltejs/kit`](https://registry.npmjs.org/@sveltejs/kit/3.7.0) | `3.7.0` | Kit applications only |
+| [`@sveltejs/adapter-bun`](https://registry.npmjs.org/@sveltejs/adapter-bun/1.0.4) | `1.0.4` | Official adapter for Kit applications deployed to Bun servers |
+| [`typescript` (JS compiler)](https://registry.npmjs.org/typescript/6.0.3) | `6.0.3` | Bun Kit sync/build and Bun `svelte-check` |
+| [`typescript` (native compiler)](https://registry.npmjs.org/typescript/7.1.2) | `7.1.2` | Native tooling where supported; alias `@typescript/native` when installed alongside TypeScript 6 |
+| [`svelte-check`](https://registry.npmjs.org/svelte-check/4.8.2) | `4.8.2` | Svelte diagnostics using TypeScript 6 under Bun or verified TypeScript 7.1 under Node |
+| [`sv`](https://registry.npmjs.org/sv/1.12.1) | `1.12.1` | Optional scaffold and migration CLI |
+| [`tailwindcss`](https://registry.npmjs.org/tailwindcss/4.3.5) / [`@tailwindcss/vite`](https://registry.npmjs.org/@tailwindcss/vite/4.3.5) | `4.3.5` each | Styling utilities and Vite integration |
+| [`@tailwindcss/forms`](https://registry.npmjs.org/@tailwindcss/forms/0.5.11) | `0.5.11` | Optional form reset for Skeleton's styled native fields |
 | [`@skeletonlabs/skeleton`](https://registry.npmjs.org/@skeletonlabs%2Fskeleton/5.0.7) | `5.0.7` | Tailwind-based CSS, theme tokens, and presets; no widget behavior |
 | [`@skeletonlabs/skeleton-svelte`](https://registry.npmjs.org/@skeletonlabs%2Fskeleton-svelte/5.0.7) | `5.0.7` | Styled Svelte widgets with Zag-backed behavior. See [Skeleton UI](skeleton.md). |
-| [`@lucide/svelte`](https://registry.npmjs.org/@lucide/svelte/1.88.0) | `1.88.0` | Optional icons |
+| [`@lucide/svelte`](https://registry.npmjs.org/@lucide/svelte/1.96.0) / [`@lucide/lab`](https://registry.npmjs.org/@lucide/lab/0.25.0) | `1.96.0` / `0.25.0` | Optional icons and separately optional Lab icon data |
 
 ## Choose the authority
 
@@ -26,6 +33,7 @@ Standalone modern Svelte 5 is supported. The table pins reference versions for t
 | Need | Use |
 | --- | --- |
 | Svelte or Kit integration | [Svelte 5 docs](https://svelte.dev/docs/svelte/overview), [SvelteKit docs](https://svelte.dev/docs/kit/introduction), and [Kit 3 migration](https://svelte.dev/docs/kit/migrating-to-sveltekit-3). Check matching release types for non-baseline apps. See [SvelteKit integration](sveltekit.md) for Kit-only guidance. |
+| TypeScript checks and route type generation | [Bun Check](https://bun.com/docs/runtime/check) for plain TypeScript, [Svelte content mapper metadata](https://registry.npmjs.org/@sveltejs/ts-content-mapper/0.2.2) for mapped type diagnostics, and [Kit 3.7.0's TypeScript 7 adapter](https://unpkg.com/@sveltejs/kit@3.7.0/src/core/sync/typescript/ts7.js). [Bun #39747](https://github.com/oven-sh/bun/issues/39747) tracks the synchronous transport failure; see [TypeScript paths](setup.md#typescript-paths) for the supported workflow. |
 | Date and time models | Use the [public DatePicker contract in 5.0.7](https://unpkg.com/@skeletonlabs/skeleton-svelte@5.0.7/dist/components/date-picker/index.d.ts), the [official DatePicker guide](https://www.skeleton.dev/docs/svelte/framework-components/date-picker.md), and [Adobe's `@internationalized/date` docs](https://react-spectrum.adobe.com/internationalized/date/index.html). Use Skeleton's root exports `parseDate` and `DateValue` without separately installing the date package unless the app imports from it directly. |
 | Skeleton UI | Official [fundamentals](https://www.skeleton.dev/docs/svelte/get-started/fundamentals.md), [Svelte LLM index](https://www.skeleton.dev/llms-svelte.txt), [core CSS API](https://www.skeleton.dev/docs/svelte/get-started/core-api.md), [themes](https://www.skeleton.dev/docs/svelte/design/themes.md), and [presets](https://www.skeleton.dev/docs/svelte/tailwind-utilities/presets.md). Use [Skeleton UI](skeleton.md) for framework components and [styling](styling.md) for CSS. |
 | Tailwind CSS | [Vite setup](https://tailwindcss.com/docs/installation/using-vite) and [class detection](https://tailwindcss.com/docs/detecting-classes-in-source-files). |

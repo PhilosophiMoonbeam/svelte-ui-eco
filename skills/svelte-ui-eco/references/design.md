@@ -123,7 +123,7 @@ limits. Local traces diagnose regressions; they do not establish field results.
 
 ## Responsive page shell
 
-[ResponsiveShell.svelte](../examples/ResponsiveShell.svelte) is a complete Fieldnotes page with four sample community project briefs, real fragment links, and working filters. Copy it into an existing Svelte 5.60.2 app and render `<ResponsiveShell />` from `App.svelte` or `+page.svelte`. It supplies the page's `main` landmark, so do not mount it inside another `main`. No Skeleton, Tailwind, icon package, server route, or asset is needed.
+[ResponsiveShell.svelte](../examples/ResponsiveShell.svelte) is a complete Fieldnotes page with four sample community project briefs, real fragment links, and working filters. Copy it into an existing Svelte 5.63.0 app and render `<ResponsiveShell />` from `App.svelte` or `+page.svelte`. It supplies the page's `main` landmark, so do not mount it inside another `main`. No Skeleton, Tailwind, icon package, server route, or asset is needed.
 
 Use one `main` landmark and a skip link to the main content. On narrow screens, put a native `details` disclosure labeled **Page navigation** before the main area. On wider screens, show a navigation rail and hide the narrow disclosure with `display: none` so its links leave the tab order. Both presentations should point to the same real sections. Tab panels are not a replacement for these links.
 

@@ -8,8 +8,8 @@
       "sourceType": "github"
     },
     "svelte": {
-      "commit": "edab026b3d02faeb73cc59e5a0c299ec9bdddc91",
-      "computedHash": "6b3ce1e2954c2cb61e2ec2f387ba022c60e11063bc5eb371a7994887d8f1ff74",
+      "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+      "computedHash": "a344556002feb02449b4f86112cb4db43e348e82c202b75f8c67c6d96a1c89d2",
       "skillPath": "skills/svelte/SKILL.md",
       "source": "vercel-labs/json-render",
       "sourceType": "github"

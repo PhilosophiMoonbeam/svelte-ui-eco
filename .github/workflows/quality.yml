@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   check:
-    name: Biome and Svelte example checks
+    name: Bun, Biome, and Svelte checks
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -23,8 +23,16 @@ jobs:
         with:
           bun-version-file: package.json
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: bun ci
+      - name: Check formatting
+        run: bun run format --check
+      - name: Check tooling types
+        run: bun run check:tools
+      - name: Lint tests
+        run: bun run lint:tests
       - name: Run Biome check
         run: bun run check --reporter=github
       - name: Check Svelte examples
         run: bun run check:examples
+      - name: Run isolated tests
+        run: bun run test

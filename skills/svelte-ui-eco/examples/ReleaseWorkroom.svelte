@@ -136,7 +136,7 @@
                   </thead>
                   <tbody>
                     {#each projects as project (project.id)}
-                      <tr class:bg-surface-200-800={selected.id === project.id}>
+                      <tr class={{ 'bg-surface-200-800': selected.id === project.id }}>
                         <th scope="row" class="text-start">
                           <label for={`${id}-project-${project.id}`} class="flex items-center gap-2 py-1 font-medium">
                             <input
@@ -222,7 +222,7 @@
 
               <Steps.Content index={1}>
                 {#if preview}
-                  {@const summary = sheetText(preview)}
+                  {const summary = $derived(sheetText(preview))}
                   <div class="space-y-4">
                     <h3 class="h3" tabindex="-1" bind:this={reviewHeading}>Review handoff</h3>
                     <dl class="space-y-3">

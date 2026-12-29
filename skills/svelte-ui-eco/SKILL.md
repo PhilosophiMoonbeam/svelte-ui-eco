@@ -7,22 +7,26 @@ description: >-
   comboboxes, and date pickers. Covers keyboard and focus
   behavior, selection, SSR, hydration, and Kit server forms.
 compatibility: >-
-  Supports standalone modern Svelte 5. The reference baseline is Svelte 5.60.2,
-  Bun 1.4.5, Tailwind 4.3.5, and Skeleton core and Svelte packages at 5.0.7.
+  Supports standalone modern Svelte 5. The reference baseline is Svelte 5.63.0,
+  Bun 1.5.0, Tailwind 4.3.5, and Skeleton core and Svelte packages at 5.0.7.
   The themed calendar directly imports @internationalized/date 3.12.4.
-  Kit-specific guidance starts at SvelteKit 3.1 (reference: 3.5.0).
+  Kit-specific guidance starts at SvelteKit 3.1 (reference: 3.7.0).
 metadata:
-  version: "4.4"
-  bun: "1.4.5"
-  svelte: "5.60.2"
+  version: "4.5"
+  bun: "1.5.0"
+  svelte: "5.63.0"
+  vite: "8.4.6"
+  vite-plugin-svelte: "7.4.0"
+  typescript-native: "7.1.2"
+  typescript-bun-svelte: "6.0.3"
   internationalized-date: "3.12.4"
-  sveltekit: "3.5.0"
+  sveltekit: "3.7.0"
   sveltekit-minimum: "3.1.0"
-  sveltekit-adapter-bun: "1.0.3"
+  sveltekit-adapter-bun: "1.0.4"
   skeleton-core: "5.0.7"
   skeleton-svelte: "5.0.7"
   tailwindcss: "4.3.5"
-  lucide: "1.88.0"
+  lucide: "1.96.0"
 ---
 
 # svelte-ui-eco
@@ -36,6 +40,8 @@ metadata:
 5. **Share styling and application values, not widget internals.** Give each widget one root and interaction owner. Keep its parts, state, and generated ARIA together. Add Lucide only when useful and name the actual control.
 
 Use standalone modern Svelte 5 unless the project needs SvelteKit features. SvelteKit 3.1+ applies only to Kit-specific guidance. Keep compatible versions and tooling already in the app; do not downgrade just to match an example.
+
+For the Bun 1.5.0 [reference setup](references/setup.md), use native TypeScript 7.1.2 for editor tooling and ordinary TypeScript checks. Keep TypeScript 6.0.3 for Bun-hosted `svelte-check` and Kit sync/build because the synchronous TypeScript 7.1.2 API used by Kit fails on this runtime.
 
 ## Open only the references you need
 

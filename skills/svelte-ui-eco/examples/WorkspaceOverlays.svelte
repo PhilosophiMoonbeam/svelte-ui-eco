@@ -60,7 +60,7 @@
         <Portal>
           <Menu.Context>
             {#snippet children(api)}
-              {@const menuOpen = api().open}
+              {const menuOpen = $derived(api().open)}
               <!-- A menu with a context surface needs explicit positioning for button opens. -->
               <Menu.Positioner
                 {@attach menuOpen && (() => untrack(() => api().reposition()))}
